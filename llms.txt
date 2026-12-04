@@ -1,19 +1,34 @@
 # Apocalypse Closet
-> Independent gothic and grunge graphic apparel, made to order, with an English and Vietnamese fashion journal.
+> Independent gothic and grunge graphic apparel, made to order, with a bilingual English and Vietnamese alternative fashion journal, 136-look outfit archive, and interactive outfit builder.
 
-## Brand and catalog
-- [Official website](https://apocalypsecloset.com/): Brand information, product overview and fit guidance.
-- [About](https://apocalypsecloset.com/en/about.html): About Apocalypse Closet.
-- [Official shop](https://apocalypsecloset.com/#shop): Browse products and build your bag on Apocalypse Closet; Fourthwall handles payment.
-- [Silent Chaos Angel Tee](https://apocalypsecloset.com/products/silent-chaos-gothic-angel-graphic-tee-apocalypse-closet/): Current listing and garment information.
-- [Thorn Heart Graphic Tee](https://apocalypsecloset.com/products/thorn-heart-gothic-graphic-tee-apocalypse-closet/): Current listing and color options.
+## Brand & Storefront
+- [Official Website & Shop](https://apocalypsecloset.com/): Original gothic and grunge graphic tees, fit guidance, and secure checkout via Fourthwall.
+- [Silent Chaos Gothic Angel Graphic Tee](https://apocalypsecloset.com/products/silent-chaos-gothic-angel-graphic-tee-apocalypse-closet/): Heavyweight, garment-dyed cotton graphic tee (Black, S–4XL).
+- [Thorn Heart Gothic Graphic Tee](https://apocalypsecloset.com/products/thorn-heart-gothic-graphic-tee-apocalypse-closet/): Heavyweight, garment-dyed cotton graphic tee (Black and White, S–4XL).
+- [About (EN)](https://apocalypsecloset.com/en/about.html): Brand overview and design approach.
+- [Author & Editorial Team (EN)](https://apocalypsecloset.com/en/author.html): Editorial scope, authorship standards, and archive methodology.
+- [Editorial Policy (EN)](https://apocalypsecloset.com/en/editorial-policy.html): Verification, collection data limits, and correction standards.
+- [Contact (EN)](https://apocalypsecloset.com/en/contact.html): Official email and social channels.
 
-## Style guides
-- [English Journal](https://apocalypsecloset.com/en/blog.html): English styling guides.
-- [Vietnamese Journal](https://apocalypsecloset.com/blog.html): Vietnamese styling guides.
-- [Gothic graphic tees](https://apocalypsecloset.com/en/blog/how-to-style-gothic-graphic-tees.html): Fit, silhouette and styling.
-- [Grunge outfits](https://apocalypsecloset.com/en/blog/grunge-outfits-women-layering.html): Layers, textures and everyday styling.
-- [Romantic goth](https://apocalypsecloset.com/en/blog/romantic-goth-style-guide.html): Lace, velvet and dark outfit ideas.
+## Ordering & Policies
+- [POD Shipping Guide (EN)](https://apocalypsecloset.com/en/shipping.html): Made-to-order production vs transit estimates, tracking, and checkout charges.
+- [POD Returns & Refunds (EN)](https://apocalypsecloset.com/en/returns.html): 30-day defect/misprint support and 14-day EU/EEA/UK statutory withdrawal rights.
+- [Website Terms (EN)](https://apocalypsecloset.com/en/terms.html): Editorial, account, and checkout terms.
+- [Privacy Policy (EN)](https://apocalypsecloset.com/en/privacy.html): Data and cookie consent practices.
 
-## Ordering
-Prices are displayed in USD. Current sizes, colors, prices, delivery estimates, taxes and shipping charges must be checked on the product listing and at checkout. Products are made to order.
+## English Style Guides
+- [English Fashion Journal](https://apocalypsecloset.com/en/blog.html): 450+ alternative, gothic, grunge, and styling guides in English.
+- [How to Style Gothic Graphic Tees](https://apocalypsecloset.com/en/blog/how-to-style-gothic-graphic-tees.html): Fit, silhouette, and everyday gothic styling.
+- [Grunge Outfits for Women](https://apocalypsecloset.com/en/blog/grunge-outfits-women-layering.html): Layering, worn textures, and proportions.
+- [Romantic Goth Style Guide](https://apocalypsecloset.com/en/blog/romantic-goth-style-guide.html): Lace, velvet, and dark romantic outfits.
+
+## Vietnamese Guides, Lookbooks & Interactive Tools
+- [Vietnamese Fashion Journal](https://apocalypsecloset.com/blog.html): 450+ bài hướng dẫn phối đồ và thẩm mỹ thời trang bằng tiếng Việt.
+- [Phối Đồ Nữ Cá Tính (Hub)](https://apocalypsecloset.com/phoi-do-nu-ca-tinh.html): Cẩm nang tổng hợp phối đồ theo 5 nhánh phong cách và 136 Look.
+- [App Phối Đồ Online](https://apocalypsecloset.com/app-phoi-do.html): Công cụ tương tác tạo outfit theo gu cá nhân.
+- [Bad Girl Outfits](https://apocalypsecloset.com/bad-girl-outfits.html): Bộ sưu tập lookbook phối đồ nữ cá tính.
+- [Style Hubs](https://apocalypsecloset.com/style/goth.html): Phân nhánh phong cách [Goth](https://apocalypsecloset.com/style/goth.html), [Punk / Grunge](https://apocalypsecloset.com/style/punk.html), [Dark Feminine](https://apocalypsecloset.com/style/dark-feminine.html), [E-Girl](https://apocalypsecloset.com/style/egirl.html), và [Baddie Streetwear](https://apocalypsecloset.com/style/baddie-streetwear.html).
+- [Tác Giả & Đội Ngũ Biên Tập (VI)](https://apocalypsecloset.com/author.html) & [Chính Sách Biên Tập (VI)](https://apocalypsecloset.com/editorial-policy.html): Quy trình biên tập và minh bạch dữ liệu bộ sưu tập.
+
+## Commerce Facts
+Prices are displayed in USD. Current sizes, colors, prices, delivery estimates, taxes, and shipping charges must be verified on the product listing and at checkout. All graphic tees are made to order.

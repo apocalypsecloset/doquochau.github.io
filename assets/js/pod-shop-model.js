@@ -58,6 +58,7 @@
     const result={'@context':'https://schema.org','@type':'ProductGroup','@id':url+'#product-group',
       name:product.name,url,image:photos(product.images),
       brand:{'@type':'Brand',name:'Apocalypse Closet'},
+      material:'Heavyweight garment-dyed cotton',
       productGroupID:String(product.id||product.slug),
       variesBy:['https://schema.org/color','https://schema.org/size'],
       hasVariant:priced.map(v=>{
@@ -67,10 +68,19 @@
           sku:String(v.id),
           name:product.name+' — '+color(v)+' / '+size(v),url:target.href,
           image:(ownPhotos.length?ownPhotos:sameColor).slice(0,1),
-          color:color(v),size:size(v),inProductGroupWithID:String(product.id||product.slug),
+          color:color(v),size:size(v),material:'Heavyweight garment-dyed cotton',
+          inProductGroupWithID:String(product.id||product.slug),
           offers:{'@type':'Offer',url:target.href,priceCurrency:v.unitPrice.currency,
             price:Number(v.unitPrice.value).toFixed(2),
-            availability:'https://schema.org/'+(v.stock?.type==='SOLD_OUT'?'OutOfStock':'InStock')}};
+            itemCondition:'https://schema.org/NewCondition',
+            availability:'https://schema.org/'+(v.stock?.type==='SOLD_OUT'?'OutOfStock':'InStock'),
+            seller:{'@id':'https://apocalypsecloset.com/#organization'},
+            hasMerchantReturnPolicy:{'@type':'MerchantReturnPolicy',
+              applicableCountry:['US','GB','DE','FR','CA','AU'],
+              returnPolicyCategory:'https://schema.org/MerchantReturnFiniteReturnWindow',
+              merchantReturnDays:30,
+              returnMethod:'https://schema.org/ReturnByMail',
+              merchantReturnLink:'https://apocalypsecloset.com/en/returns.html'}}};
       })};
     return result;
   }

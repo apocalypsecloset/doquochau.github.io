@@ -23,6 +23,7 @@ export default {
     const policy=response.headers.get('Cache-Control')||'';
     if(request.method==='GET'&&upstream.status===200&&!/private|no-store/i.test(policy)&&!response.headers.has('Set-Cookie')){
       if(/^\/assets\/journal\/[^/]+-[a-f0-9]{16}\.json$/.test(path)||(/^\/assets\/(?:js|css)\//.test(path)&&url.searchParams.has('v'))||/^\/assets\/css\/compiled\//.test(path))response.headers.set('Cache-Control','public, max-age=31536000, immutable');
+      else if(/^\/(?:images|images-grid|images-mobile-hd|assets\/img)\//.test(path))response.headers.set('Cache-Control','public, max-age=2592000, stale-while-revalidate=86400');
       else if(/\.(?:js|css)$/.test(path))response.headers.set('Cache-Control','public, max-age=3600, stale-while-revalidate=86400');
       else if(/\.woff2$/.test(path))response.headers.set('Cache-Control','public, max-age=86400, stale-while-revalidate=604800');
     }
