@@ -68,6 +68,10 @@ class BlogCTA(unittest.TestCase):
                     self.assertIn('Mua mẫu áo này' if lang=='vi' else 'Shop this tee',top)
                     self.assertNotIn('/?utm_source',first)
                     self.assertIn('Từ $29.99 USD' if lang=='vi' else 'From $29.99 USD',first)
+                    self.assertIn('alt="'+self.cfg['products']['silent-chaos']['alt']+'"',top)
+                    self.assertIn('alt="'+self.cfg['products']['thorn-heart']['alt']+'"',end)
+                    self.assertNotIn('alt=""',top)
+                    self.assertNotIn('alt=""',end)
                     self.assertIn('Original advice 0.',first)
 
     def test_existing_middle_survives_a_shorter_article(self):

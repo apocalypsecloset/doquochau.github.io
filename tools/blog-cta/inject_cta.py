@@ -160,7 +160,7 @@ def process(path, lang, cfg, tpl, opts):
     def price(product):
         amount = re.search(r"\$[\d,.]+", product["price"])
         return (("Từ " if lang == "vi" else "From ") + amount.group(0) + " USD") if amount else product["price"]
-    v = dict(t, p_name=P["name"], p_img=P["img"], p_price=price(P), p_description=P["description"][lang],
+    v = dict(t, p_name=P["name"], p_img=P["img"], p_alt=P["alt"], p_price=price(P), p_description=P["description"][lang],
              a_name=A["name"], a_img=A["img"], a_alt=A["alt"], a_price=price(A), a_description=A["description"][lang],
              b_name=B["name"], b_img=B["img"], b_alt=B["alt"], b_price=price(B), b_description=B["description"][lang],
              url_top=url(cfg, pid, "top", slug),
