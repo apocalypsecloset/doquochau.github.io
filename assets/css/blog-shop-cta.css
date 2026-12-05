@@ -138,3 +138,12 @@ body.ac-article-page main>.article-hero{padding-top:24px!important;padding-botto
  .ac-bcta--mid.ac-bcta--red .ac-bcta__title{grid-column:2;grid-row:3}
  .ac-bcta--end.ac-bcta--red>.ac-bcta__banner-bar{margin:-18px -18px 20px}
 }
+
+/* Keep portrait article cover and inline images compact and balanced on desktop and mobile. */
+article .apcl-standard-cover,article .article-figure,article .article-body-illustration,article .inline-img,.article-hero .apcl-standard-cover{max-width:560px!important;margin:22px auto 28px!important}
+article .apcl-standard-cover img,article .article-figure img,article .article-body-illustration img,article .inline-img img,.article-hero .apcl-standard-cover img,article>img{display:block!important;width:auto!important;max-width:100%!important;max-height:500px!important;height:auto!important;margin-inline:auto!important;object-fit:contain!important}
+article .article-figure figcaption,article .article-body-illustration figcaption,article .inline-img figcaption{text-align:center}
+@media(max-width:640px){
+ article .apcl-standard-cover,article .article-figure,article .article-body-illustration,article .inline-img,.article-hero .apcl-standard-cover{margin:18px auto 22px!important}
+ article .apcl-standard-cover img,article .article-figure img,article .article-body-illustration img,article .inline-img img,.article-hero .apcl-standard-cover img,article>img{max-height:400px!important}
+}
