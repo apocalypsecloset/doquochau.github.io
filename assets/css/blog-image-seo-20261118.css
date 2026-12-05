@@ -1,3 +1,8 @@
-/* The same cover assets serve the journal cards and their article pages. */
-#latest .card .journal-thumbnail,.journal-featured-card .journal-thumbnail{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:center 25%;flex-shrink:0;background:#1e1918}
+/* Compact 3-column journal grid with square 1:1 cover thumbnails (replaces oversized 9:16 2-col cards). */
+#latest .cards,.journal-featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#latest .card,.journal-featured-card{padding:clamp(16px,2vw,22px);gap:10px}
+#latest .card h3,.journal-featured .journal-featured-card h3{font-size:clamp(20px,2.1vw,26px);line-height:1.15}
+#latest .card .journal-thumbnail,.journal-featured-card .journal-thumbnail{display:block;width:100%;height:auto;aspect-ratio:1/1;max-height:330px;object-fit:cover;object-position:center 20%;flex-shrink:0;background:#1e1918}
 #latest .card .journal-thumbnail{margin-bottom:4px}
+@media(max-width:960px){#latest .cards,.journal-featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#latest .cards,.journal-featured-grid{grid-template-columns:1fr}#latest .card .journal-thumbnail,.journal-featured-card .journal-thumbnail{max-height:300px}}
