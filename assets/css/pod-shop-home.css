@@ -639,3 +639,17 @@ html:has(dialog[open]){overflow:hidden}
 .ac-cta-strip small{display:block}
 @media(max-width:900px){.ac-proof-views{grid-template-columns:1fr 1fr}.ac-proof-caption{grid-column:1/-1}}
 @media(max-width:590px){.ac-proof-views{gap:16px}.ac-proof-views img{height:210px}.ac-proof-views figcaption{font-size:12px}.ac-final-action .ac-btn{max-width:100%;white-space:normal}}
+
+/* Batch 4: WCAG 2.2 AA mobile touch targets (>=24px, ideally 44px) & compact mobile ATF hero */
+.ac-variant-heading a,.ac-size-link{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
+.ac-feature-trust a,.ac-order-note a,.ac-proof-caption a{display:inline-flex;align-items:center;min-height:32px;padding:4px 2px}
+@media(max-width:590px){
+ .ac-store-hero--shop .ac-store-hero-visual{min-height:205px;height:205px;padding:12px}
+ .ac-store-hero--shop .ac-store-hero-visual img{max-height:186px}
+ .ac-store-hero--shop .ac-store-hero-copy{padding:14px 16px 20px}
+ .ac-store-hero--shop h1{font-size:clamp(36px,10vw,50px);margin:4px 0 4px}
+ .ac-feature-subheading{font-size:13px;margin:2px 0 6px}
+ .ac-store-hero--shop .ac-store-lead{font-size:14px;line-height:1.5;margin:0 0 8px}
+ .ac-hero-buy-price{margin:4px 0 10px;padding:8px 0}
+ .ac-feature-trust a,.ac-order-note a{min-height:40px;padding:8px 2px}
+}

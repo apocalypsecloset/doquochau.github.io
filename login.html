@@ -226,6 +226,26 @@
       animation: spin 0.7s linear infinite; vertical-align: middle;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Batch 4: Center auth card cleanly below site-shell header & keep Back link unoccluded */
+    body.ac-auth-page { display: block; overflow-x: hidden; overflow-y: auto; }
+    body.ac-auth-page main#main-content {
+      min-height: calc(100vh - 80px);
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 16px 56px;
+    }
+    body.ac-auth-page .back {
+      position: static;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-bottom: 14px;
+    }
+    body.ac-auth-page .card { margin: 0 auto; }
   </style>
   
   

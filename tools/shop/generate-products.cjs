@@ -160,7 +160,7 @@ function renderProductPage(product, meta, allProducts, allMeta) {
 </style>
 <link rel="preload" href="/assets/fonts/barlow/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow/barlow-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/pod-shop-home.css?v=20261120barlow1">
+<link rel="stylesheet" href="/assets/css/pod-shop-home.css?v=20261207batch4">
 <script type="application/ld+json">${graphJson}</script>
 <script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};</script>
 <script id="ac-product-detail-schema" type="application/ld+json">${schemaJson}</script>
