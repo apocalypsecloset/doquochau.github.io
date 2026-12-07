@@ -1,5 +1,5 @@
-/* Unified blog article visual system — aligned to /en/blog/womens-cardigan-outfits.html
-   Applies consistently across all EN and VI article pages (body.ac-article-page).
+/* Unified blog article visual DNA — aligned to womens-loafer-outfit-ideas.html + womens-cardigan-outfits.html
+   Applies consistently across all 848 EN & VI blog articles (body.ac-article-page).
    Leaves site header/footer shells, hub directories, and .ac-bcta shop banners intact. */
 
 body.ac-article-page {
@@ -19,7 +19,7 @@ body.ac-article-page {
   color: #f0ece4 !important;
 }
 
-/* Single centered reading column matching womens-cardigan-outfits.html */
+/* Single centered reading column */
 body.ac-article-page main {
   box-sizing: border-box !important;
   width: 100% !important;
@@ -52,7 +52,7 @@ body.ac-article-page .editorial {
   text-align: left !important;
 }
 
-/* Hero / Title / Meta parity across article-hero & editorial templates */
+/* Unified Hero / Title / Meta (womens-cardigan-outfits.html clean DNA) */
 body.ac-article-page .article-hero {
   box-sizing: border-box !important;
   width: 100% !important;
@@ -67,7 +67,8 @@ body.ac-article-page .article-hero {
 body.ac-article-page .article-meta-top,
 body.ac-article-page .article-meta,
 body.ac-article-page .editorial > .kicker,
-body.ac-article-page .breadcrumb {
+body.ac-article-page .breadcrumb,
+body.ac-article-page .ac-topic-route {
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: center !important;
@@ -83,13 +84,25 @@ body.ac-article-page .breadcrumb {
   border: 0 !important;
 }
 
-body.ac-article-page .breadcrumb a {
-  color: #b9b2a9 !important;
-  text-decoration: none !important;
+body.ac-article-page .ac-topic-route {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 13px !important;
+  margin: 18px 0 20px !important;
 }
-body.ac-article-page .breadcrumb a:hover {
+
+body.ac-article-page .breadcrumb a,
+body.ac-article-page .ac-topic-route a {
   color: #f0ece4 !important;
   text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+  text-decoration-color: #6d645f !important;
+}
+
+body.ac-article-page .breadcrumb a:hover,
+body.ac-article-page .ac-topic-route a:hover {
+  color: #e87968 !important;
+  text-decoration-color: #e87968 !important;
 }
 
 body.ac-article-page .article-meta-top span.dot {
@@ -105,7 +118,7 @@ body.ac-article-page .editorial > .kicker {
   margin-bottom: 10px !important;
 }
 
-/* Headings: Oswald editorial hierarchy identical to womens-cardigan-outfits.html */
+/* Headings: Oswald editorial hierarchy (Screenshot 4) */
 body.ac-article-page main h1,
 body.ac-article-page .article-hero h1,
 body.ac-article-page .article-title,
@@ -208,9 +221,9 @@ body.ac-article-page .article-author span {
   color: #f0ece4 !important;
 }
 
-/* Body copy, lists, links, blockquotes */
-body.ac-article-page :is(article, .article-content, .editorial) > p:not(.article-meta):not(.kicker),
-body.ac-article-page :is(article, .article-content, .editorial) section:not(.ac-bcta):not(.ac-article-faq):not(.ac-article-sources) > p {
+/* Body copy, lists, links, blockquotes (Screenshot 3) */
+body.ac-article-page :is(article, .article-content, .editorial) > p:not(.article-meta):not(.kicker):not(.ac-topic-route),
+body.ac-article-page :is(article, .article-content, .editorial) section:not(.ac-bcta):not(.ac-article-faq):not(.seo-faq):not(.ac-article-sources) > p {
   font: 400 18px/1.85 Arial, Helvetica, sans-serif !important;
   color: #e3ded6 !important;
   letter-spacing: normal !important;
@@ -268,15 +281,18 @@ body.ac-article-page :is(article, .article-content, .editorial) ol > li {
 }
 
 body.ac-article-page article blockquote {
-  border-left: 2px solid #c0392b !important;
+  border-left: 3px solid #c0392b !important;
+  border-top: 1px solid #36312e !important;
+  border-right: 1px solid #36312e !important;
+  border-bottom: 1px solid #36312e !important;
   background: #111111 !important;
   margin: 28px 0 !important;
-  padding: 16px 20px !important;
-  font: italic 400 18px/1.75 Arial, Helvetica, sans-serif !important;
+  padding: 18px 20px !important;
+  font: italic 400 17px/1.75 Arial, Helvetica, sans-serif !important;
   color: #f0ece4 !important;
 }
 
-/* Cover & inline figures */
+/* Cover & inline figures + Space Mono centered captions (Screenshot 4) */
 body.ac-article-page .apcl-standard-cover,
 body.ac-article-page .hero-img-wrap,
 body.ac-article-page article .article-figure,
@@ -320,7 +336,7 @@ body.ac-article-page .article-figure figcaption {
   overflow-wrap: break-word !important;
 }
 
-/* Collapsible Table of Contents (.article-toc & .article-toc-en) — exact original single-column .ac-ui-v2 style */
+/* Collapsible Table of Contents (.article-toc) — original single-column .ac-ui-v2 style */
 body.ac-article-page :is(.article-toc, .article-toc-en) {
   display: block !important;
   box-sizing: border-box !important;
@@ -431,93 +447,198 @@ body.ac-article-page :is(article, .article-content, .editorial) :is(.article-toc
   outline: none;
 }
 
-/* Harmonize all legacy variant cards/boxes/callouts across VI & EN into 1 dark editorial language */
+/* Screenshot 1 DNA: Unified dark red-bar editorial cards across ALL 85+ card/note/formula/selector classes */
 body.ac-article-page :is(
-  .signal-card,
-  .axis-card,
-  .ac-depth-note,
-  .loafer-fast-card,
-  .loafer-formula,
-  .loafer-selector-row,
-  .seo-faq-item,
-  .score-row,
-  .editorial-card,
-  .guide-card,
-  .callout-box,
-  .tip-box,
-  .note-box
+  .ac-depth-note, .ac-evidence-note, .ac-rule-box,
+  .ag-axis-row, .ak-card, .ak-note, .an-formula, .an-light-row, .aw-row, .axis-card,
+  .badgirl-label-note, .bd-formula, .bd-goal-row, .bf-formula, .bf-note, .bf-sock-row,
+  .blueprint-row, .boundary-box, .buyer-note, .callout-box, .cg-dial-row, .claim-card,
+  .context-row, .cuff-card, .cy-row, .dark-note, .dc-formula, .decision-box, .decision-row,
+  .editorial-card, .f50-note, .gate-row, .gc-note, .gg-formula, .gg-note, .guide-card,
+  .gy-card, .gy-formula, .gy-note, .handoff-card, .hg-card, .hj-formula, .hp-card,
+  .hp-formula, .hr-note, .internal-link-note, .iv-card, .iv-note, .js-card, .js-note,
+  .kc-card, .kc-note, .kg-note, .la-panel, .ledger-card,
+  .loafer-fast-card, .loafer-formula, .loafer-note, .loafer-selector-row,
+  .lw-card, .mc-formula, .nc-row, .nl-card, .nl-note, .note-box,
+  .pc-formula, .pr-formula, .pr-note, .proof-row,
+  .pumpkin-balance-row, .pumpkin-formula, .pumpkin-note,
+  .score-row, .sg-compare-row, .sg-formula, .sg-note, .signal-card,
+  .sp-formula, .sp-note, .spec-panel, .spec-row,
+  .th-card, .th-note, .tip-box, .traffic-card, .ts-formula,
+  .tube-color-card, .tube-formula, .tube-note, .tube-pair-row,
+  .ulzzang-code-card, .vk-axis-row, .wear-row
 ) {
+  display: block !important;
   box-sizing: border-box !important;
   background: #111111 !important;
   border: 1px solid #36312e !important;
   border-left: 3px solid #c0392b !important;
   border-radius: 0 !important;
-  padding: 18px 20px !important;
-  margin: 18px 0 !important;
+  padding: 18px 22px !important;
+  margin: 16px 0 !important;
   color: #e3ded6 !important;
   font: 400 17px/1.75 Arial, Helvetica, sans-serif !important;
+  letter-spacing: normal !important;
   box-shadow: none !important;
+  text-align: left !important;
 }
 
-body.ac-article-page :is(.signal-card, .axis-card, .ac-depth-note, .loafer-fast-card, .loafer-formula, .seo-faq-item) :is(h3, h4, strong.title) {
-  font: 600 19px/1.4 Oswald, "AC CTA Be Vietnam Pro", Arial, sans-serif !important;
+body.ac-article-page :is(
+  .ac-depth-note, .ac-evidence-note, .ac-rule-box,
+  .ag-axis-row, .ak-card, .ak-note, .an-formula, .an-light-row, .aw-row, .axis-card,
+  .badgirl-label-note, .bd-formula, .bd-goal-row, .bf-formula, .bf-note, .bf-sock-row,
+  .blueprint-row, .boundary-box, .buyer-note, .callout-box, .cg-dial-row, .claim-card,
+  .context-row, .cuff-card, .cy-row, .dark-note, .dc-formula, .decision-box, .decision-row,
+  .editorial-card, .f50-note, .gate-row, .gc-note, .gg-formula, .gg-note, .guide-card,
+  .gy-card, .gy-formula, .gy-note, .handoff-card, .hg-card, .hj-formula, .hp-card,
+  .hp-formula, .hr-note, .internal-link-note, .iv-card, .iv-note, .js-card, .js-note,
+  .kc-card, .kc-note, .kg-note, .la-panel, .ledger-card,
+  .loafer-fast-card, .loafer-formula, .loafer-note, .loafer-selector-row,
+  .lw-card, .mc-formula, .nc-row, .nl-card, .nl-note, .note-box,
+  .pc-formula, .pr-formula, .pr-note, .proof-row,
+  .pumpkin-balance-row, .pumpkin-formula, .pumpkin-note,
+  .score-row, .sg-compare-row, .sg-formula, .sg-note, .signal-card,
+  .sp-formula, .sp-note, .spec-panel, .spec-row,
+  .th-card, .th-note, .tip-box, .traffic-card, .ts-formula,
+  .tube-color-card, .tube-formula, .tube-note, .tube-pair-row,
+  .ulzzang-code-card, .vk-axis-row, .wear-row
+) :is(h3, h4) {
+  font: 600 20px/1.4 Oswald, "AC CTA Be Vietnam Pro", Arial, sans-serif !important;
   color: #f0ece4 !important;
   margin: 0 0 8px !important;
   text-transform: none !important;
 }
 
-body.ac-article-page :is(.signal-card, .axis-card, .ac-depth-note, .loafer-fast-card, .loafer-formula, .seo-faq-item) p {
+body.ac-article-page :is(
+  .ac-depth-note, .ac-evidence-note, .ac-rule-box,
+  .ag-axis-row, .ak-card, .ak-note, .an-formula, .an-light-row, .aw-row, .axis-card,
+  .badgirl-label-note, .bd-formula, .bd-goal-row, .bf-formula, .bf-note, .bf-sock-row,
+  .blueprint-row, .boundary-box, .buyer-note, .callout-box, .cg-dial-row, .claim-card,
+  .context-row, .cuff-card, .cy-row, .dark-note, .dc-formula, .decision-box, .decision-row,
+  .editorial-card, .f50-note, .gate-row, .gc-note, .gg-formula, .gg-note, .guide-card,
+  .gy-card, .gy-formula, .gy-note, .handoff-card, .hg-card, .hj-formula, .hp-card,
+  .hp-formula, .hr-note, .internal-link-note, .iv-card, .iv-note, .js-card, .js-note,
+  .kc-card, .kc-note, .kg-note, .la-panel, .ledger-card,
+  .loafer-fast-card, .loafer-formula, .loafer-note, .loafer-selector-row,
+  .lw-card, .mc-formula, .nc-row, .nl-card, .nl-note, .note-box,
+  .pc-formula, .pr-formula, .pr-note, .proof-row,
+  .pumpkin-balance-row, .pumpkin-formula, .pumpkin-note,
+  .score-row, .sg-compare-row, .sg-formula, .sg-note, .signal-card,
+  .sp-formula, .sp-note, .spec-panel, .spec-row,
+  .th-card, .th-note, .tip-box, .traffic-card, .ts-formula,
+  .tube-color-card, .tube-formula, .tube-note, .tube-pair-row,
+  .ulzzang-code-card, .vk-axis-row, .wear-row
+) p {
   font: 400 17px/1.75 Arial, Helvetica, sans-serif !important;
   color: #e3ded6 !important;
   margin: 0 0 10px !important;
 }
 
-body.ac-article-page :is(.signal-card, .axis-card, .ac-depth-note, .loafer-fast-card, .loafer-formula, .seo-faq-item) p:last-child {
+body.ac-article-page :is(
+  .ac-depth-note, .ac-evidence-note, .ac-rule-box,
+  .ag-axis-row, .ak-card, .ak-note, .an-formula, .an-light-row, .aw-row, .axis-card,
+  .badgirl-label-note, .bd-formula, .bd-goal-row, .bf-formula, .bf-note, .bf-sock-row,
+  .blueprint-row, .boundary-box, .buyer-note, .callout-box, .cg-dial-row, .claim-card,
+  .context-row, .cuff-card, .cy-row, .dark-note, .dc-formula, .decision-box, .decision-row,
+  .editorial-card, .f50-note, .gate-row, .gc-note, .gg-formula, .gg-note, .guide-card,
+  .gy-card, .gy-formula, .gy-note, .handoff-card, .hg-card, .hj-formula, .hp-card,
+  .hp-formula, .hr-note, .internal-link-note, .iv-card, .iv-note, .js-card, .js-note,
+  .kc-card, .kc-note, .kg-note, .la-panel, .ledger-card,
+  .loafer-fast-card, .loafer-formula, .loafer-note, .loafer-selector-row,
+  .lw-card, .mc-formula, .nc-row, .nl-card, .nl-note, .note-box,
+  .pc-formula, .pr-formula, .pr-note, .proof-row,
+  .pumpkin-balance-row, .pumpkin-formula, .pumpkin-note,
+  .score-row, .sg-compare-row, .sg-formula, .sg-note, .signal-card,
+  .sp-formula, .sp-note, .spec-panel, .spec-row,
+  .th-card, .th-note, .tip-box, .traffic-card, .ts-formula,
+  .tube-color-card, .tube-formula, .tube-note, .tube-pair-row,
+  .ulzzang-code-card, .vk-axis-row, .wear-row
+) p:last-child {
   margin-bottom: 0 !important;
 }
 
-/* Tables unified */
-body.ac-article-page .table-scroll {
+body.ac-article-page :is(
+  .loafer-fast-card, .loafer-note, .loafer-selector-row,
+  .ag-axis-row, .an-light-row, .aw-row, .bd-goal-row, .bf-sock-row,
+  .blueprint-row, .cg-dial-row, .context-row, .cy-row, .decision-row,
+  .gate-row, .nc-row, .proof-row, .pumpkin-balance-row, .score-row,
+  .sg-compare-row, .spec-row, .tube-pair-row, .vk-axis-row, .wear-row
+) > :is(b, strong) {
+  color: #f0ece4 !important;
+  font-weight: 700 !important;
+  margin-right: 6px;
+}
+
+/* Screenshot 2 DNA: Crisp Space Mono monospace data tables with bold first column */
+body.ac-article-page .table-scroll,
+body.ac-article-page .article-table-scroll {
   width: 100% !important;
+  max-width: 100% !important;
   overflow-x: auto !important;
   -webkit-overflow-scrolling: touch;
-  margin: 24px 0 !important;
+  margin: 26px 0 !important;
+  padding: 0 !important;
   border: 1px solid #2d2d2d !important;
+  border-radius: 0 !important;
   background: #111111 !important;
 }
 
-body.ac-article-page article table {
+body.ac-article-page .table-scroll .article-table-scroll {
+  margin: 0 !important;
+  border: 0 !important;
+}
+
+body.ac-article-page article table,
+body.ac-article-page .article-table {
+  display: table !important;
   width: 100% !important;
+  min-width: 520px;
   border-collapse: collapse !important;
-  margin: 24px 0 !important;
+  margin: 26px 0 !important;
   background: #111111 !important;
   color: #e3ded6 !important;
-  font: 400 15px/1.6 Arial, Helvetica, sans-serif !important;
+  font: 400 13px/1.65 'Space Mono', monospace !important;
+  letter-spacing: 0 !important;
 }
 
-body.ac-article-page .table-scroll table {
+body.ac-article-page .table-scroll table,
+body.ac-article-page .article-table-scroll table {
   margin: 0 !important;
 }
 
 body.ac-article-page article th,
 body.ac-article-page article td {
-  padding: 12px 14px !important;
-  border: 1px solid #2d2d2d !important;
+  padding: 14px 16px !important;
+  border: 1px solid #262321 !important;
   text-align: left !important;
   vertical-align: top !important;
+  font-family: 'Space Mono', monospace !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
 }
 
 body.ac-article-page article th {
-  background: #171514 !important;
+  background: #151413 !important;
   color: #f0ece4 !important;
-  font: 600 14px/1.45 'Space Mono', monospace !important;
+  font: 700 13.5px/1.45 'Space Mono', monospace !important;
   text-transform: uppercase !important;
   letter-spacing: .04em !important;
 }
 
-/* FAQ, Sources & Related Reading — exact womens-cardigan-outfits.html parity */
+body.ac-article-page article td {
+  background: #111111 !important;
+  color: #d7d1c8 !important;
+  font: 400 13px/1.65 'Space Mono', monospace !important;
+}
+
+body.ac-article-page article td:first-child {
+  color: #f0ece4 !important;
+  font-weight: 700 !important;
+}
+
+/* Screenshot 5 DNA: Clean flat FAQ box with 1px horizontal dividers (NO nested red boxes!) */
 body.ac-article-page .ac-article-faq,
-body.ac-article-page .ac-article-sources,
+body.ac-article-page .seo-faq,
 body.ac-article-page .ac-reading-path {
   box-sizing: border-box !important;
   clear: both !important;
@@ -533,9 +654,9 @@ body.ac-article-page .ac-reading-path {
 }
 
 body.ac-article-page .ac-article-faq > h2,
-body.ac-article-page .ac-article-sources > h2,
+body.ac-article-page .seo-faq > h2,
 body.ac-article-page .ac-reading-path > h2 {
-  font: 600 26px/1.35 Oswald, "AC CTA Be Vietnam Pro", Arial, sans-serif !important;
+  font: 700 26px/1.35 Oswald, "AC CTA Be Vietnam Pro", Arial, sans-serif !important;
   margin: 0 0 18px !important;
   padding: 0 !important;
   border: 0 !important;
@@ -544,7 +665,8 @@ body.ac-article-page .ac-reading-path > h2 {
   letter-spacing: normal !important;
 }
 
-body.ac-article-page .ac-article-faq details {
+body.ac-article-page :is(.ac-article-faq, .seo-faq) details,
+body.ac-article-page :is(.ac-article-faq, .seo-faq) .seo-faq-item {
   display: block !important;
   margin: 0 !important;
   padding: 14px 0 !important;
@@ -552,39 +674,39 @@ body.ac-article-page .ac-article-faq details {
   border-top: 1px solid #36312e !important;
   background: transparent !important;
   border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
-body.ac-article-page .ac-article-faq summary,
-body.ac-article-page .ac-article-faq h3 {
-  font: 600 18px/1.55 Arial, Helvetica, sans-serif !important;
+body.ac-article-page :is(.ac-article-faq, .seo-faq) summary,
+body.ac-article-page :is(.ac-article-faq, .seo-faq) h3 {
+  font: 700 18px/1.55 Arial, Helvetica, sans-serif !important;
   color: #f0ece4 !important;
   letter-spacing: normal !important;
   text-transform: none !important;
   margin: 0 !important;
 }
 
-body.ac-article-page .ac-article-faq summary {
+body.ac-article-page :is(.ac-article-faq, .seo-faq) summary {
   cursor: pointer !important;
   min-height: 44px !important;
   padding: 6px 0 !important;
 }
 
-body.ac-article-page .ac-article-faq details p,
-body.ac-article-page .ac-article-faq > p,
+body.ac-article-page :is(.ac-article-faq, .seo-faq) details p,
+body.ac-article-page :is(.ac-article-faq, .seo-faq) .seo-faq-item p,
+body.ac-article-page :is(.ac-article-faq, .seo-faq) > p,
 body.ac-article-page .ac-reading-path p {
   font: 400 17px/1.8 Arial, Helvetica, sans-serif !important;
   color: #e3ded6 !important;
   margin: 10px 0 0 !important;
 }
 
-body.ac-article-page .ac-article-sources ul,
 body.ac-article-page .ac-reading-path ul {
   margin: 10px 0 0 !important;
   padding-left: 20px !important;
   list-style: disc !important;
 }
 
-body.ac-article-page .ac-article-sources ul > li,
 body.ac-article-page .ac-reading-path ul > li {
   border: 0 !important;
   padding: 5px 0 !important;
@@ -592,7 +714,6 @@ body.ac-article-page .ac-reading-path ul > li {
   overflow-wrap: anywhere;
 }
 
-body.ac-article-page .ac-article-sources ul > li::before,
 body.ac-article-page .ac-reading-path ul > li::before {
   content: none !important;
   display: none !important;
@@ -649,7 +770,7 @@ body.ac-article-page .ac-article-bottom a:hover {
   color: #f0ece4 !important;
 }
 
-/* Hide legacy Vietnamese app-box on English articles so all 425 EN articles match womens-cardigan-outfits.html */
+/* Hide legacy Vietnamese app-box on English articles */
 body.ac-en-article .ac-blog-app-box {
   display: none !important;
 }
@@ -682,7 +803,7 @@ html[lang="vi"] body.ac-article-page .ac-blog-app-box .ac-v22-rail {
   body.ac-article-page .article-content,
   body.ac-article-page .editorial,
   body.ac-article-page .ac-article-intro,
-  body.ac-article-page :is(article, .article-content, .editorial) > p:not(.article-meta):not(.kicker),
+  body.ac-article-page :is(article, .article-content, .editorial) > p:not(.article-meta):not(.kicker):not(.ac-topic-route),
   body.ac-article-page :is(article, .article-content, .editorial) ul > li,
   body.ac-article-page :is(article, .article-content, .editorial) ol > li {
     font-size: 17px !important;
@@ -703,8 +824,13 @@ html[lang="vi"] body.ac-article-page .ac-blog-app-box .ac-v22-rail {
     font-size: 15px !important;
     line-height: 1.6 !important;
   }
+  body.ac-article-page article th,
+  body.ac-article-page article td {
+    padding: 11px 12px !important;
+    font-size: 12px !important;
+  }
   body.ac-article-page .ac-article-faq,
-  body.ac-article-page .ac-article-sources,
+  body.ac-article-page .seo-faq,
   body.ac-article-page .ac-reading-path {
     padding: 18px !important;
   }
