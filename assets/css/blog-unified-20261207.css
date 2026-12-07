@@ -304,11 +304,20 @@ body.ac-article-page article .inline-img img {
   border: 1px solid #262321 !important;
 }
 
-body.ac-article-page figure figcaption {
-  margin-top: 10px !important;
-  font: 400 13px/1.6 'Space Mono', monospace !important;
+body.ac-article-page figure figcaption,
+body.ac-article-page .article-content figure figcaption,
+body.ac-article-page .editorial figure figcaption,
+body.ac-article-page .apcl-standard-cover figcaption,
+body.ac-article-page .inline-img figcaption,
+body.ac-article-page .article-figure figcaption {
+  display: block !important;
+  margin: 10px auto 0 !important;
+  padding: 0 6px !important;
+  font: 400 12.5px/1.65 'Space Mono', monospace !important;
+  letter-spacing: 0 !important;
   color: #b9b2a9 !important;
   text-align: center !important;
+  overflow-wrap: break-word !important;
 }
 
 /* Collapsible Table of Contents (.article-toc & .article-toc-en) — exact original single-column .ac-ui-v2 style */
