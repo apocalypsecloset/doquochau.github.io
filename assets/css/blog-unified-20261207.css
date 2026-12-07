@@ -311,11 +311,13 @@ body.ac-article-page figure figcaption {
   text-align: center !important;
 }
 
-/* Collapsible Table of Contents (.article-toc) */
-body.ac-article-page .article-toc {
+/* Collapsible Table of Contents (.article-toc & .article-toc-en) — exact original single-column .ac-ui-v2 style */
+body.ac-article-page :is(.article-toc, .article-toc-en) {
   display: block !important;
+  box-sizing: border-box !important;
   width: 100% !important;
-  margin: 0 0 32px !important;
+  max-width: 100% !important;
+  margin: 28px 0 !important;
   padding: 0 !important;
   border: 1px solid #2d2d2d !important;
   background: #101010 !important;
@@ -323,65 +325,101 @@ body.ac-article-page .article-toc {
   text-align: left !important;
 }
 
-body.ac-article-page .article-toc summary {
+body.ac-article-page :is(.article-toc, .article-toc-en) details {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+body.ac-article-page :is(.article-toc, .article-toc-en) summary {
   position: relative !important;
   cursor: pointer !important;
   list-style: none !important;
-  padding: 16px 52px 16px 20px !important;
+  margin: 0 !important;
+  padding: 18px 52px 18px 20px !important;
   color: #f0ece4 !important;
   font: 700 18px/1.3 Oswald, "AC CTA Be Vietnam Pro", Arial, sans-serif !important;
-  letter-spacing: .04em !important;
+  letter-spacing: .08em !important;
   text-transform: uppercase !important;
 }
 
-body.ac-article-page .article-toc summary::-webkit-details-marker {
+body.ac-article-page :is(.article-toc, .article-toc-en) summary::-webkit-details-marker {
   display: none;
 }
 
-body.ac-article-page .article-toc summary::after {
+body.ac-article-page :is(.article-toc, .article-toc-en) summary::after {
   content: "+" !important;
   position: absolute !important;
   right: 20px !important;
-  top: 12px !important;
+  top: 14px !important;
   color: #e05444 !important;
-  font: 400 22px/1 'Space Mono', monospace !important;
+  font: 400 23px/1 'Space Mono', monospace !important;
 }
 
-body.ac-article-page .article-toc details[open] summary::after {
+body.ac-article-page :is(.article-toc, .article-toc-en) details[open] summary::after {
   content: "−" !important;
 }
 
-body.ac-article-page .article-toc ol {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 0 26px !important;
+body.ac-article-page :is(article, .article-content, .editorial) :is(.article-toc, .article-toc-en) ol {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
   margin: 0 !important;
-  padding: 0 20px 18px 42px !important;
+  padding: 8px 20px 18px 3.75em !important;
   border-top: 1px solid #252525 !important;
-  list-style: decimal !important;
+  list-style: decimal outside !important;
 }
 
-body.ac-article-page .article-toc li {
-  padding: 10px 0 !important;
+body.ac-article-page :is(article, .article-content, .editorial) :is(.article-toc, .article-toc-en) ol > li {
+  display: list-item !important;
+  position: static !important;
+  float: none !important;
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 10px 0 10px 4px !important;
   border-bottom: 1px solid #202020 !important;
-  font: 400 15px/1.55 Arial, Helvetica, sans-serif !important;
+  list-style: decimal outside !important;
+  font: 400 16px/1.65 Arial, Helvetica, sans-serif !important;
   color: #e05444 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
 }
 
-body.ac-article-page .article-toc li::before {
+body.ac-article-page :is(article, .article-content, .editorial) :is(.article-toc, .article-toc-en) ol > li:last-child {
+  border-bottom: 0 !important;
+}
+
+body.ac-article-page :is(article, .article-content, .editorial) :is(.article-toc, .article-toc-en) ol > li::before {
   content: none !important;
   display: none !important;
 }
 
-body.ac-article-page .article-toc a {
-  color: #d7d1c8 !important;
-  text-decoration: none !important;
+body.ac-article-page :is(article, .article-content, .editorial) :is(.article-toc, .article-toc-en) li::marker {
+  color: #e87968 !important;
+  font-variant-numeric: tabular-nums !important;
 }
 
-body.ac-article-page .article-toc a:hover {
+body.ac-article-page :is(article, .article-content, .editorial) :is(.article-toc, .article-toc-en) li > a {
+  display: inline !important;
+  color: #d7d1c8 !important;
+  font: inherit !important;
+  line-height: 1.65 !important;
+  text-decoration: none !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+
+body.ac-article-page :is(article, .article-content, .editorial) :is(.article-toc, .article-toc-en) li > a:hover,
+body.ac-article-page :is(article, .article-content, .editorial) :is(.article-toc, .article-toc-en) li > a:focus-visible {
   color: #f0ece4 !important;
   text-decoration: underline !important;
   text-decoration-color: #e05444 !important;
+  outline: none;
 }
 
 /* Harmonize all legacy variant cards/boxes/callouts across VI & EN into 1 dark editorial language */
@@ -627,12 +665,6 @@ html[lang="vi"] body.ac-article-page .ac-blog-app-box .ac-v22-rail {
 }
 
 /* Mobile responsiveness */
-@media (max-width: 720px) {
-  body.ac-article-page .article-toc ol {
-    grid-template-columns: 1fr !important;
-  }
-}
-
 @media (max-width: 600px) {
   body.ac-article-page main {
     padding: 14px 14px 0 !important;
@@ -647,6 +679,21 @@ html[lang="vi"] body.ac-article-page .ac-blog-app-box .ac-v22-rail {
     font-size: 17px !important;
     line-height: 1.8 !important;
   }
+  body.ac-article-page :is(.article-toc, .article-toc-en) summary {
+    padding: 16px 48px 16px 16px !important;
+    font-size: 17px !important;
+  }
+  body.ac-article-page :is(.article-toc, .article-toc-en) summary::after {
+    right: 16px !important;
+    top: 12px !important;
+  }
+  body.ac-article-page :is(article, .article-content, .editorial) :is(.article-toc, .article-toc-en) ol {
+    padding: 6px 16px 14px 2.8em !important;
+  }
+  body.ac-article-page :is(article, .article-content, .editorial) :is(.article-toc, .article-toc-en) ol > li {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+  }
   body.ac-article-page .ac-article-faq,
   body.ac-article-page .ac-article-sources,
   body.ac-article-page .ac-reading-path {
@@ -654,10 +701,6 @@ html[lang="vi"] body.ac-article-page .ac-blog-app-box .ac-v22-rail {
   }
   body.ac-article-page .ac-article-bottom {
     padding: 20px 0 !important;
-  }
-  body.ac-article-page .article-toc li {
-    font-size: 15px !important;
-    line-height: 1.55 !important;
   }
   body.ac-article-page .apcl-standard-cover img,
   body.ac-article-page .hero-img-wrap img,
