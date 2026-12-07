@@ -1,0 +1,668 @@
+/* Unified blog article visual system — aligned to /en/blog/womens-cardigan-outfits.html
+   Applies consistently across all EN and VI article pages (body.ac-article-page).
+   Leaves site header/footer shells, hub directories, and .ac-bcta shop banners intact. */
+
+body.ac-article-page {
+  --black: #0a0a0a;
+  --bg: #0a0a0a;
+  --white: #f0ece4;
+  --ivory: #f0ece4;
+  --body-copy: #e3ded6;
+  --surface: #111111;
+  --surface-2: #161413;
+  --red: #c0392b;
+  --red-text: #e05444;
+  --muted: #b9b2a9;
+  --border: #2d2d2d;
+  --line: #36312e;
+  background: #0a0a0a !important;
+  color: #f0ece4 !important;
+}
+
+/* Single centered reading column matching womens-cardigan-outfits.html */
+body.ac-article-page main {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 892px !important;
+  margin: 0 auto !important;
+  padding: 16px 16px 0 !important;
+  background: transparent !important;
+}
+
+body.ac-article-page main > .wrap {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.ac-article-page article,
+body.ac-article-page .article-content,
+body.ac-article-page .editorial {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  font: 400 18px/1.85 Arial, Helvetica, sans-serif !important;
+  color: #e3ded6 !important;
+  letter-spacing: normal !important;
+  text-align: left !important;
+}
+
+/* Hero / Title / Meta parity across article-hero & editorial templates */
+body.ac-article-page .article-hero {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 860px !important;
+  margin: 0 auto 24px !important;
+  padding: 20px 0 18px !important;
+  border: 0 !important;
+  background: transparent !important;
+  text-align: left !important;
+}
+
+body.ac-article-page .article-meta-top,
+body.ac-article-page .article-meta,
+body.ac-article-page .editorial > .kicker,
+body.ac-article-page .breadcrumb {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px 12px !important;
+  margin: 0 0 16px !important;
+  padding: 0 !important;
+  font: 400 13px/1.6 'Space Mono', monospace !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+  color: #b9b2a9 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+body.ac-article-page .breadcrumb a {
+  color: #b9b2a9 !important;
+  text-decoration: none !important;
+}
+body.ac-article-page .breadcrumb a:hover {
+  color: #f0ece4 !important;
+  text-decoration: underline !important;
+}
+
+body.ac-article-page .article-meta-top span.dot {
+  width: 4px !important;
+  height: 4px !important;
+  border-radius: 50% !important;
+  background: #e05444 !important;
+  flex: 0 0 auto;
+}
+
+body.ac-article-page .editorial > .kicker {
+  color: #e05444 !important;
+  margin-bottom: 10px !important;
+}
+
+/* Headings: Oswald editorial hierarchy identical to womens-cardigan-outfits.html */
+body.ac-article-page main h1,
+body.ac-article-page .article-hero h1,
+body.ac-article-page .article-title,
+body.ac-article-page .editorial h1 {
+  font: 700 clamp(32px, 5vw, 52px)/1.14 Oswald, "AC CTA Be Vietnam Pro", Arial, Helvetica, sans-serif !important;
+  letter-spacing: .01em !important;
+  text-transform: none !important;
+  margin: 14px 0 20px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  color: #f0ece4 !important;
+  text-align: left !important;
+  overflow-wrap: break-word !important;
+}
+
+body.ac-article-page main h1 em {
+  font-style: normal !important;
+  color: #e05444 !important;
+}
+
+@media (min-width: 900px) {
+  body.ac-article-page main h1,
+  body.ac-article-page .article-hero h1,
+  body.ac-article-page .article-title,
+  body.ac-article-page .editorial h1 {
+    max-width: 720px !important;
+    font-size: 48px !important;
+    line-height: 1.16 !important;
+    text-wrap: balance;
+  }
+}
+
+body.ac-article-page article h2,
+body.ac-article-page .article-content h2,
+body.ac-article-page .editorial h2 {
+  font: 600 clamp(24px, 3.3vw, 34px)/1.3 Oswald, "AC CTA Be Vietnam Pro", Arial, Helvetica, sans-serif !important;
+  letter-spacing: .01em !important;
+  text-transform: none !important;
+  margin: 38px 0 18px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #f0ece4 !important;
+  text-align: left !important;
+}
+
+body.ac-article-page article h2::before,
+body.ac-article-page article h2::after {
+  content: none !important;
+  display: none !important;
+}
+
+body.ac-article-page article h3,
+body.ac-article-page .article-content h3,
+body.ac-article-page .editorial h3 {
+  font: 600 22px/1.4 Oswald, "AC CTA Be Vietnam Pro", Arial, Helvetica, sans-serif !important;
+  letter-spacing: .01em !important;
+  text-transform: none !important;
+  margin: 26px 0 12px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  color: #f0ece4 !important;
+  text-align: left !important;
+}
+
+body.ac-article-page article h4 {
+  font: 600 18px/1.45 Arial, Helvetica, sans-serif !important;
+  margin: 20px 0 10px !important;
+  color: #f0ece4 !important;
+}
+
+/* Intro summary block */
+body.ac-article-page .ac-article-intro {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 18px 0 26px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  font: 400 18px/1.85 Arial, Helvetica, sans-serif !important;
+  color: #e3ded6 !important;
+}
+
+body.ac-article-page .ac-article-intro p {
+  font: inherit !important;
+  color: #e3ded6 !important;
+  margin: 0 0 16px !important;
+}
+
+body.ac-article-page .article-author {
+  margin: 0 0 12px !important;
+  font: 400 11px/1.5 'Space Mono', monospace !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  color: #b9b2a9 !important;
+}
+
+body.ac-article-page .article-author span {
+  color: #f0ece4 !important;
+}
+
+/* Body copy, lists, links, blockquotes */
+body.ac-article-page :is(article, .article-content, .editorial) > p:not(.article-meta):not(.kicker),
+body.ac-article-page :is(article, .article-content, .editorial) section:not(.ac-bcta):not(.ac-article-faq):not(.ac-article-sources) > p {
+  font: 400 18px/1.85 Arial, Helvetica, sans-serif !important;
+  color: #e3ded6 !important;
+  letter-spacing: normal !important;
+  margin: 0 0 20px !important;
+}
+
+body.ac-article-page :is(article, .article-content, .editorial) strong {
+  color: #f0ece4 !important;
+  font-weight: 700 !important;
+}
+
+body.ac-article-page :is(article, .article-content, .editorial) a:not(.ac-bcta__btn):not(.ac-bcta__tile):not(.ac-bcta__text-link):not(.ac-compact-art):not(.ac-bcta__media) {
+  color: #f0ece4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #6d645f;
+}
+
+body.ac-article-page :is(article, .article-content, .editorial) a:not(.ac-bcta__btn):not(.ac-bcta__tile):not(.ac-bcta__text-link):not(.ac-compact-art):not(.ac-bcta__media):hover {
+  color: #e87968;
+  text-decoration-color: #e87968;
+}
+
+body.ac-article-page :is(article, .article-content, .editorial) ul,
+body.ac-article-page :is(article, .article-content, .editorial) ol:not(.article-toc ol) {
+  margin: 0 0 26px !important;
+  padding-left: 22px !important;
+  color: #e3ded6 !important;
+}
+
+body.ac-article-page :is(article, .article-content, .editorial) ul {
+  list-style: none !important;
+  padding-left: 0 !important;
+}
+
+body.ac-article-page :is(article, .article-content, .editorial) ul > li {
+  position: relative !important;
+  padding: 8px 0 8px 20px !important;
+  border-bottom: 1px solid #242120 !important;
+  font: 400 18px/1.8 Arial, Helvetica, sans-serif !important;
+  color: #e3ded6 !important;
+}
+
+body.ac-article-page :is(article, .article-content, .editorial) ul > li::before {
+  content: "—" !important;
+  position: absolute !important;
+  left: 0 !important;
+  color: #c0392b !important;
+}
+
+body.ac-article-page :is(article, .article-content, .editorial) ol > li {
+  padding: 6px 0 !important;
+  font: 400 18px/1.8 Arial, Helvetica, sans-serif !important;
+  color: #e3ded6 !important;
+}
+
+body.ac-article-page article blockquote {
+  border-left: 2px solid #c0392b !important;
+  background: #111111 !important;
+  margin: 28px 0 !important;
+  padding: 16px 20px !important;
+  font: italic 400 18px/1.75 Arial, Helvetica, sans-serif !important;
+  color: #f0ece4 !important;
+}
+
+/* Cover & inline figures */
+body.ac-article-page .apcl-standard-cover,
+body.ac-article-page .hero-img-wrap,
+body.ac-article-page article .article-figure,
+body.ac-article-page article .inline-img {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 560px !important;
+  margin: 24px auto 30px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+body.ac-article-page .apcl-standard-cover img,
+body.ac-article-page .hero-img-wrap img,
+body.ac-article-page article .article-figure img,
+body.ac-article-page article .inline-img img {
+  display: block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  max-height: 500px !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  object-fit: contain !important;
+  border: 1px solid #262321 !important;
+}
+
+body.ac-article-page figure figcaption {
+  margin-top: 10px !important;
+  font: 400 13px/1.6 'Space Mono', monospace !important;
+  color: #b9b2a9 !important;
+  text-align: center !important;
+}
+
+/* Collapsible Table of Contents (.article-toc) */
+body.ac-article-page .article-toc {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 0 32px !important;
+  padding: 0 !important;
+  border: 1px solid #2d2d2d !important;
+  background: #101010 !important;
+  border-radius: 0 !important;
+  text-align: left !important;
+}
+
+body.ac-article-page .article-toc summary {
+  position: relative !important;
+  cursor: pointer !important;
+  list-style: none !important;
+  padding: 16px 52px 16px 20px !important;
+  color: #f0ece4 !important;
+  font: 700 18px/1.3 Oswald, "AC CTA Be Vietnam Pro", Arial, sans-serif !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+}
+
+body.ac-article-page .article-toc summary::-webkit-details-marker {
+  display: none;
+}
+
+body.ac-article-page .article-toc summary::after {
+  content: "+" !important;
+  position: absolute !important;
+  right: 20px !important;
+  top: 12px !important;
+  color: #e05444 !important;
+  font: 400 22px/1 'Space Mono', monospace !important;
+}
+
+body.ac-article-page .article-toc details[open] summary::after {
+  content: "−" !important;
+}
+
+body.ac-article-page .article-toc ol {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0 26px !important;
+  margin: 0 !important;
+  padding: 0 20px 18px 42px !important;
+  border-top: 1px solid #252525 !important;
+  list-style: decimal !important;
+}
+
+body.ac-article-page .article-toc li {
+  padding: 10px 0 !important;
+  border-bottom: 1px solid #202020 !important;
+  font: 400 15px/1.55 Arial, Helvetica, sans-serif !important;
+  color: #e05444 !important;
+}
+
+body.ac-article-page .article-toc li::before {
+  content: none !important;
+  display: none !important;
+}
+
+body.ac-article-page .article-toc a {
+  color: #d7d1c8 !important;
+  text-decoration: none !important;
+}
+
+body.ac-article-page .article-toc a:hover {
+  color: #f0ece4 !important;
+  text-decoration: underline !important;
+  text-decoration-color: #e05444 !important;
+}
+
+/* Harmonize all legacy variant cards/boxes/callouts across VI & EN into 1 dark editorial language */
+body.ac-article-page :is(
+  .signal-card,
+  .axis-card,
+  .ac-depth-note,
+  .loafer-fast-card,
+  .loafer-formula,
+  .loafer-selector-row,
+  .seo-faq-item,
+  .score-row,
+  .editorial-card,
+  .guide-card,
+  .callout-box,
+  .tip-box,
+  .note-box
+) {
+  box-sizing: border-box !important;
+  background: #111111 !important;
+  border: 1px solid #36312e !important;
+  border-left: 3px solid #c0392b !important;
+  border-radius: 0 !important;
+  padding: 18px 20px !important;
+  margin: 18px 0 !important;
+  color: #e3ded6 !important;
+  font: 400 17px/1.75 Arial, Helvetica, sans-serif !important;
+  box-shadow: none !important;
+}
+
+body.ac-article-page :is(.signal-card, .axis-card, .ac-depth-note, .loafer-fast-card, .loafer-formula, .seo-faq-item) :is(h3, h4, strong.title) {
+  font: 600 19px/1.4 Oswald, "AC CTA Be Vietnam Pro", Arial, sans-serif !important;
+  color: #f0ece4 !important;
+  margin: 0 0 8px !important;
+  text-transform: none !important;
+}
+
+body.ac-article-page :is(.signal-card, .axis-card, .ac-depth-note, .loafer-fast-card, .loafer-formula, .seo-faq-item) p {
+  font: 400 17px/1.75 Arial, Helvetica, sans-serif !important;
+  color: #e3ded6 !important;
+  margin: 0 0 10px !important;
+}
+
+body.ac-article-page :is(.signal-card, .axis-card, .ac-depth-note, .loafer-fast-card, .loafer-formula, .seo-faq-item) p:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Tables unified */
+body.ac-article-page .table-scroll {
+  width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  margin: 24px 0 !important;
+  border: 1px solid #2d2d2d !important;
+  background: #111111 !important;
+}
+
+body.ac-article-page article table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin: 24px 0 !important;
+  background: #111111 !important;
+  color: #e3ded6 !important;
+  font: 400 15px/1.6 Arial, Helvetica, sans-serif !important;
+}
+
+body.ac-article-page .table-scroll table {
+  margin: 0 !important;
+}
+
+body.ac-article-page article th,
+body.ac-article-page article td {
+  padding: 12px 14px !important;
+  border: 1px solid #2d2d2d !important;
+  text-align: left !important;
+  vertical-align: top !important;
+}
+
+body.ac-article-page article th {
+  background: #171514 !important;
+  color: #f0ece4 !important;
+  font: 600 14px/1.45 'Space Mono', monospace !important;
+  text-transform: uppercase !important;
+  letter-spacing: .04em !important;
+}
+
+/* FAQ, Sources & Related Reading — exact womens-cardigan-outfits.html parity */
+body.ac-article-page .ac-article-faq,
+body.ac-article-page .ac-article-sources,
+body.ac-article-page .ac-reading-path {
+  box-sizing: border-box !important;
+  clear: both !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 34px 0 !important;
+  padding: 24px !important;
+  border: 1px solid #36312e !important;
+  border-radius: 0 !important;
+  background: #111111 !important;
+  color: #e3ded6 !important;
+  text-align: left !important;
+}
+
+body.ac-article-page .ac-article-faq > h2,
+body.ac-article-page .ac-article-sources > h2,
+body.ac-article-page .ac-reading-path > h2 {
+  font: 600 26px/1.35 Oswald, "AC CTA Be Vietnam Pro", Arial, sans-serif !important;
+  margin: 0 0 18px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  color: #f0ece4 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+body.ac-article-page .ac-article-faq details {
+  display: block !important;
+  margin: 0 !important;
+  padding: 14px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid #36312e !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+body.ac-article-page .ac-article-faq summary,
+body.ac-article-page .ac-article-faq h3 {
+  font: 600 18px/1.55 Arial, Helvetica, sans-serif !important;
+  color: #f0ece4 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  margin: 0 !important;
+}
+
+body.ac-article-page .ac-article-faq summary {
+  cursor: pointer !important;
+  min-height: 44px !important;
+  padding: 6px 0 !important;
+}
+
+body.ac-article-page .ac-article-faq details p,
+body.ac-article-page .ac-article-faq > p,
+body.ac-article-page .ac-reading-path p {
+  font: 400 17px/1.8 Arial, Helvetica, sans-serif !important;
+  color: #e3ded6 !important;
+  margin: 10px 0 0 !important;
+}
+
+body.ac-article-page .ac-article-sources ul,
+body.ac-article-page .ac-reading-path ul {
+  margin: 10px 0 0 !important;
+  padding-left: 20px !important;
+  list-style: disc !important;
+}
+
+body.ac-article-page .ac-article-sources ul > li,
+body.ac-article-page .ac-reading-path ul > li {
+  border: 0 !important;
+  padding: 5px 0 !important;
+  font: 400 16px/1.7 Arial, Helvetica, sans-serif !important;
+  overflow-wrap: anywhere;
+}
+
+body.ac-article-page .ac-article-sources ul > li::before,
+body.ac-article-page .ac-reading-path ul > li::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Bottom bar (Back to journal + Share links) */
+body.ac-article-page .ac-article-bottom {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 860px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  margin: 32px auto 48px !important;
+  padding: 24px 0 !important;
+  border-top: 1px solid #36312e !important;
+  font: 400 15px/1.65 Arial, Helvetica, sans-serif !important;
+  color: #e3ded6 !important;
+}
+
+body.ac-article-page .ac-article-bottom .article-tags {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body.ac-article-page .ac-article-bottom .share-links {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.ac-article-page .ac-article-bottom a {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 44px !important;
+  padding: 8px 14px !important;
+  color: #f0ece4 !important;
+  background: transparent !important;
+  border: 1px solid #36312e !important;
+  border-radius: 0 !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+}
+
+body.ac-article-page .ac-article-bottom a:hover {
+  border-color: #e87968 !important;
+  color: #f0ece4 !important;
+}
+
+/* Hide legacy Vietnamese app-box on English articles so all 425 EN articles match womens-cardigan-outfits.html */
+body.ac-en-article .ac-blog-app-box {
+  display: none !important;
+}
+
+/* Keep Vietnamese app-box sleek & consistent on VI articles */
+html[lang="vi"] body.ac-article-page .ac-blog-app-box[data-blog-app-box="golden-v22"] {
+  min-height: 0 !important;
+  margin: 20px auto 24px !important;
+  padding: 14px 18px !important;
+  background: #111111 !important;
+  border: 1px solid #36312e !important;
+  border-left: 3px solid #c0392b !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+html[lang="vi"] body.ac-article-page .ac-blog-app-box .ac-v22-glow,
+html[lang="vi"] body.ac-article-page .ac-blog-app-box .ac-v22-sweep,
+html[lang="vi"] body.ac-article-page .ac-blog-app-box .ac-v22-rail {
+  display: none !important;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 720px) {
+  body.ac-article-page .article-toc ol {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 600px) {
+  body.ac-article-page main {
+    padding: 14px 14px 0 !important;
+  }
+  body.ac-article-page article,
+  body.ac-article-page .article-content,
+  body.ac-article-page .editorial,
+  body.ac-article-page .ac-article-intro,
+  body.ac-article-page :is(article, .article-content, .editorial) > p:not(.article-meta):not(.kicker),
+  body.ac-article-page :is(article, .article-content, .editorial) ul > li,
+  body.ac-article-page :is(article, .article-content, .editorial) ol > li {
+    font-size: 17px !important;
+    line-height: 1.8 !important;
+  }
+  body.ac-article-page .ac-article-faq,
+  body.ac-article-page .ac-article-sources,
+  body.ac-article-page .ac-reading-path {
+    padding: 18px !important;
+  }
+  body.ac-article-page .ac-article-bottom {
+    padding: 20px 0 !important;
+  }
+  body.ac-article-page .article-toc li {
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+  }
+  body.ac-article-page .apcl-standard-cover img,
+  body.ac-article-page .hero-img-wrap img,
+  body.ac-article-page article .article-figure img,
+  body.ac-article-page article .inline-img img {
+    max-height: 400px !important;
+  }
+}
