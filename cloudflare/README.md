@@ -16,7 +16,9 @@ CORS allows only apocalypsecloset.com, www and localhost:8000. If the final doma
 ## Site redirects and response headers
 
 `site-delivery.js` is a separate, optional Worker for a GitHub Pages origin. It
-returns a real 301 response for `/index.html`, preserves query strings,
+returns a real 301 response for `/index.html` and legacy product stubs
+(`/products/silent-chaos-gothic-angel-graphic-tee-apocalypse-closet/` and
+`/products/thorn-heart-gothic-graphic-tee-apocalypse-closet/`), preserves query strings,
 and adds HTML security headers and versioned
 asset cache policies. It leaves document bodies and private/no-store responses
 unchanged. HSTS applies to the requested hostname without opting subdomains into

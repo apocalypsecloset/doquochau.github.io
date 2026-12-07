@@ -1,12 +1,21 @@
 /* Optional edge route for GitHub Pages origins. Images/API routes stay separate. */
+const LEGACY_REDIRECTS = {
+  '/index.html': '/',
+  '/products/silent-chaos-gothic-angel-graphic-tee-apocalypse-closet': '/products/silence-is-the-loudest-warning-gothic-angel-graphic-tee-2/',
+  '/products/silent-chaos-gothic-angel-graphic-tee-apocalypse-closet/': '/products/silence-is-the-loudest-warning-gothic-angel-graphic-tee-2/',
+  '/products/thorn-heart-gothic-graphic-tee-apocalypse-closet': '/products/cathedral-gothic-arch-t-shirt/',
+  '/products/thorn-heart-gothic-graphic-tee-apocalypse-closet/': '/products/cathedral-gothic-arch-t-shirt/',
+};
+
 export default {
   async fetch(request){
     const url=new URL(request.url);
     if(!['apocalypsecloset.com','www.apocalypsecloset.com'].includes(url.hostname))return fetch(request);
     const path=url.pathname;
-    if(url.protocol!=='https:'||url.hostname==='www.apocalypsecloset.com'||path==='/index.html'){
+    const redirectPath=LEGACY_REDIRECTS[path];
+    if(url.protocol!=='https:'||url.hostname==='www.apocalypsecloset.com'||redirectPath){
       const target=new URL(url);target.protocol='https:';target.hostname='apocalypsecloset.com';target.port='';
-      if(path==='/index.html')target.pathname='/';
+      if(redirectPath)target.pathname=redirectPath;
       return new Response(null,{status:301,headers:{Location:target.href,'Cache-Control':'public, max-age=3600'}});
     }
     const upstream=await fetch(request);
