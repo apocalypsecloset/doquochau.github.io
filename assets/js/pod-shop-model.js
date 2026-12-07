@@ -66,6 +66,7 @@
         const ownPhotos=photos(v.images),sameColor=colorPhotos(product,color(v),v);
         return {'@type':'Product','@id':url+'#variant-'+encodeURIComponent(v.id),
           sku:String(v.id),
+          brand:{'@type':'Brand',name:'Apocalypse Closet'},
           name:product.name+' — '+color(v)+' / '+size(v),url:target.href,
           image:(ownPhotos.length?ownPhotos:sameColor).slice(0,1),
           color:color(v),size:size(v),material:'Heavyweight garment-dyed cotton',

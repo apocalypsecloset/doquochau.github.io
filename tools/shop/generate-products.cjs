@@ -83,7 +83,8 @@ function renderProductPage(product, meta, allProducts, allMeta) {
           'https://www.instagram.com/apocalypse.closet/',
           'https://www.pinterest.com/apocalypsecloset/',
           'https://www.tiktok.com/@apocalypse.closet',
-          'https://github.com/apocalypsecloset'
+          'https://github.com/apocalypsecloset',
+          'https://apocalypse-closet-shop.fourthwall.com/'
         ]
       },
       {
