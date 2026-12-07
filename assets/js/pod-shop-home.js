@@ -5,7 +5,7 @@ const API = String(window.AC_FOURTHWALL && window.AC_FOURTHWALL.apiBase || '').r
 const model = window.ACShopModel;
 const CHECKOUT_BASE = 'https://shop.apocalypsecloset.com';
 const PRODUCT_SLUG = document.body.dataset.productSlug || '';
-const FEATURED_SLUG = PRODUCT_SLUG || 'silent-chaos-gothic-angel-graphic-tee-apocalypse-closet';
+const FEATURED_SLUG = PRODUCT_SLUG || 'cathedral-gothic-arch-t-shirt';
 const productPath = slug => '/products/'+encodeURIComponent(slug)+'/';
 const grid = document.querySelector('#ac-product-grid');
 const status = document.querySelector('#ac-catalog-status');
@@ -80,8 +80,8 @@ function errorFallback(message){
   if(grid.querySelector('.ac-static-product')) return;
   grid.replaceChildren();
   const box=document.createElement('div');box.className='ac-collection-fallback';
-  const h=document.createElement('strong');h.textContent='SILENT CHAOS — GOTHIC ANGEL TEE';
-  const p=document.createElement('p');p.textContent='Shop the original drop while our live catalog reconnects.';
+  const h=document.createElement('strong');h.textContent='THORN HEART — ALTAR GRAPHIC TEE';
+  const p=document.createElement('p');p.textContent='Shop Drop 001 while our live catalog reconnects.';
   const a=document.createElement('a');a.className='ac-btn';a.href=productPath(FEATURED_SLUG);a.textContent='VIEW THE PRODUCT';
   box.append(h,p,a);grid.appendChild(box);
 }
@@ -141,25 +141,27 @@ function paintProductPhotos(urls,product,color){
   const main=document.querySelector('#ac-main-photo');
   const thumbnails=document.querySelector('#ac-photo-thumbnails');
   if(!main||!thumbnails)return;
-  lightboxImages=urls;mainPhotoIndex=0;
+  // Front-print-only tees place a blank shirt back at index 1; skip it in gallery strips.
+  const displayUrls=urls.length>=6?urls.filter((_,i)=>i!==1):urls;
+  lightboxImages=displayUrls;mainPhotoIndex=0;
   function choose(index){
     mainPhotoIndex=index;
     main.querySelector('img,.ac-visual-placeholder')?.remove();
-    if(urls[index]){
-      const img=el('img');img.src=urls[index];img.alt=product.name+' — '+color+' — view '+(index+1);
+    if(displayUrls[index]){
+      const img=el('img');img.src=displayUrls[index];img.alt=product.name+' — '+color+' — view '+(index+1);
       img.width=800;img.height=950;img.decoding='async';main.prepend(img);
     }else main.prepend(el('span','ac-visual-placeholder','PHOTO PENDING — '+color));
-    main.disabled=!urls.length;
+    main.disabled=!displayUrls.length;
     thumbnails.querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
   }
   thumbnails.replaceChildren();
-  urls.forEach((src,index)=>{
+  displayUrls.slice(0,10).forEach((src,index)=>{
     const button=el('button');button.type='button';button.setAttribute('aria-label','Show product photo '+(index+1));
     button.setAttribute('aria-pressed','false');
-    const img=el('img');img.src=src;img.alt='';img.width=68;img.height=68;img.loading='lazy';button.append(img);
+    const img=el('img');img.src=src;img.alt='';img.width=68;img.height=68;img.decoding='async';button.append(img);
     button.addEventListener('click',()=>choose(index));thumbnails.append(button);
   });
-  thumbnails.hidden=urls.length<2;
+  thumbnails.hidden=displayUrls.length<2;
   choose(0);
 }
 function syncMobileBuy(){
@@ -201,13 +203,14 @@ mobileAdd?.addEventListener('click',()=>{
 });
 function renderLookbook(product,chosenColor,chosenVariant){
   if(!lookbook || !lookbookGallery) return;
-  const urls=model.colorPhotos(product,chosenColor||model.colors(product)[0],chosenVariant);
+  const rawUrls=model.colorPhotos(product,chosenColor||model.colors(product)[0],chosenVariant);
+  // Skip index 1 (blank shirt back on front-print-only tees) so Frame 01 always shows artwork.
+  const urls=rawUrls.length>=6?rawUrls.filter((_,i)=>i!==1):rawUrls;
   if(urls.length<2){lookbook.hidden=true;document.querySelectorAll('a[href="#lookbook"]').forEach(a=>a.hidden=true);return;}
-  // Use distinct images from different positions in the product media sequence.
-  // This is one tee, never mislabel these as separate products.
-  const preferred=urls.length>=12?[1,4,8,12,16]:urls.length>=7?[1,3,5,6]:[0,1,2,3,4];
+  const preferred=urls.length>=12?[0,1,2,4,6]:urls.length>=5?[0,1,2,3,4]:urls.map((_,i)=>i);
   const picks=preferred.filter(i=>i<urls.length).map(i=>urls[i]);
   lightboxImages=PRODUCT_SLUG?urls:picks;
+  lookbookGallery.setAttribute('aria-label',shortName(product.name)+' product photographs');
   lookbookGallery.replaceChildren();
   picks.forEach((src,index)=>{
     const button=document.createElement('button');
@@ -216,7 +219,7 @@ function renderLookbook(product,chosenColor,chosenVariant){
     const photo=document.createElement('img');
     photo.src=src;
     photo.alt=shortName(product.name)+' — product photograph '+(index+1);
-    photo.loading='lazy';photo.decoding='async';photo.width=560;photo.height=740;
+    photo.loading=index<2?'eager':'lazy';photo.decoding='async';photo.width=560;photo.height=740;
     const label=document.createElement('span');
     label.className='ac-lookbook-shot-label';
     label.textContent='FRAME 0'+(index+1)+' / '+String(picks.length).padStart(2,'0');
@@ -242,11 +245,20 @@ function el(tag, cls, txt){
 }
 function priceOf(v){return money(v.unitPrice?.value,v.unitPrice?.currency);}
 function shortName(name){return String(name||'Apocalypse Closet item').replace(/\s*\|\s*Apocalypse Closet$/i,'').replace('Gothic Angel Graphic Tee','Angel Tee').replace('Gothic Graphic Tee','Graphic Tee');}
-const chartSlugs=new Set(['silent-chaos-gothic-angel-graphic-tee-apocalypse-closet','thorn-heart-gothic-graphic-tee-apocalypse-closet']);
+function cleanCartName(v){
+  const mapped=variantNames.get(v.id)||(v.sku&&variantNames.get(v.sku));
+  if(mapped)return shortName(mapped);
+  const cleaned=String(v.name||'Apocalypse Closet item')
+    .replace(/\s*-\s*(Dark|Light)(?=\s*-|\s*$)/gi,'')
+    .replace(/\s*-\s*[^-]+,\s*(XXS|XS|S|M|L|XL|2XL|3XL|4XL|5XL|One\s*Size)\s*$/i,'')
+    .trim();
+  return shortName(cleaned||'Apocalypse Closet item');
+}
 function sizeGuideLink(product){
   const a=el('a','ac-size-link','Size guide ↗');
-  a.href=chartSlugs.has(product.slug)?'#size-guide':productPath(product.slug);
-  if(chartSlugs.has(product.slug))a.dataset.sizeGuide=product.slug;
+  a.href='#size-guide';
+  a.dataset.sizeGuide=product.slug;
+  a.dataset.sizeTitle=shortName(product.name);
   return a;
 }
 function renderSizeChoices(select,product){
@@ -274,10 +286,15 @@ function syncSizeChoices(select){
 function registerVariants(product){
   (product.variants||[]).forEach(v=>{
     variantNames.set(v.id,product.name);
-    const photos=model.colorPhotos(product,model.color(v),v);if(photos[0])variantPhotos.set(v.id,photos[0]);
+    if(v.sku)variantNames.set(v.sku,product.name);
+    const photos=model.colorPhotos(product,model.color(v),v);
+    if(photos[0]){
+      variantPhotos.set(v.id,photos[0]);
+      if(v.sku)variantPhotos.set(v.sku,photos[0]);
+    }
   });
 }
-// Exact charts verified independently for both current products on Fourthwall.
+// Exact Comfort Colors 1717 garment chart shared across all tees in the collection.
 function setupUnits(container){
   const controls=container.querySelector('.ac-unit-switch');if(!controls)return;
   controls.hidden=false;
@@ -291,12 +308,13 @@ const sizeDialog=document.querySelector('#ac-size-dialog');
 setupUnits(document.querySelector('#size-guide'));
 document.addEventListener('click',event=>{
   const link=event.target.closest('[data-size-guide]');
-  if(!link||!chartSlugs.has(link.dataset.sizeGuide)||!sizeDialog?.showModal)return;
+  if(!link||!sizeDialog?.showModal)return;
   event.preventDefault();
   const copy=document.querySelector('#size-guide .ac-size-content').cloneNode(true);
   copy.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
   document.querySelector('#ac-size-dialog-content').replaceChildren(copy);setupUnits(copy);
-  say(document.querySelector('#ac-size-dialog-title'),link.dataset.sizeGuide.startsWith('thorn-heart')?'THORN HEART / SIZE GUIDE':'SILENT CHAOS / SIZE GUIDE');
+  const label=(link.dataset.sizeTitle||'GARMENT').toUpperCase();
+  say(document.querySelector('#ac-size-dialog-title'),label+' / SIZE GUIDE');
   if(!sizeDialog.open)sizeDialog.showModal();
 });
 document.querySelector('#ac-size-close')?.addEventListener('click',()=>sizeDialog.close());
@@ -315,18 +333,19 @@ function fillColors(select,product){
   model.colors(product).forEach(c=>select.add(new Option(c,c)));
   select.disabled=!select.options.length;
 }
-function paintCardPhotos(media,product,color,variant){
+function paintCardPhotos(media,product,color,variant,eager){
   const photo=media.querySelector('.ac-product-image');
   photo.replaceChildren();
   media.querySelector('.ac-thumb-rail')?.remove();
-  const urls=model.colorPhotos(product,color,variant);
+  const rawUrls=model.colorPhotos(product,color,variant);
+  const urls=rawUrls.length>=6?rawUrls.filter((_,i)=>i!==1):rawUrls;
   if(!urls.length){photo.append(el('span','ac-product-image-placeholder','PHOTO PENDING — '+color));return;}
-  const img=el('img');img.src=urls[0];img.alt=product.name+' — '+color;img.width=560;img.height=640;img.loading='lazy';img.decoding='async';photo.append(img);
+  const img=el('img');img.src=urls[0];img.alt=product.name+' — '+color;img.width=560;img.height=640;img.loading=eager?'eager':'lazy';img.decoding='async';photo.append(img);
   const rail=el('div','ac-thumb-rail');
-  urls.slice(0,6).forEach((src,i)=>{
+  urls.slice(0,5).forEach((src,i)=>{
     const b=el('button','ac-thumb'+(i===0?' is-selected':''));b.type='button';
     b.setAttribute('aria-label','Show '+color+' product photograph '+(i+1));b.setAttribute('aria-pressed',String(i===0));
-    const mini=el('img');mini.src=src;mini.alt='';mini.width=90;mini.height=100;mini.loading='lazy';mini.decoding='async';b.append(mini);
+    const mini=el('img');mini.src=src;mini.alt='';mini.width=90;mini.height=100;mini.loading=eager||i<3?'eager':'lazy';mini.decoding='async';b.append(mini);
     b.addEventListener('click',()=>{img.src=src;img.alt=product.name+' — '+color+' view '+(i+1);rail.querySelectorAll('button').forEach(x=>{x.classList.remove('is-selected');x.setAttribute('aria-pressed','false');});b.classList.add('is-selected');b.setAttribute('aria-pressed','true');});rail.append(b);
   });
   if(urls.length>1)media.append(rail);
@@ -363,7 +382,7 @@ function createCard(p,index){
     say(price,v?priceOf(v):min?'FROM '+priceOf(min):'Unavailable');
     buy.disabled=!v;
     syncSizeChoices(size);
-    paintCardPhotos(media,p,color.value,v);
+    paintCardPhotos(media,p,color.value,v,Boolean(colorChanged));
     say(note,!color.options.length?'Currently unavailable':v?'Selected '+color.value+' / '+model.size(v):'Choose a size for '+color.value+'.');
   }
   color.addEventListener('change',()=>refresh(true));
@@ -399,6 +418,14 @@ function paintCatalog(products){
 function paintHero(product){
   if(!product || !heroSize || !heroColor || !heroAdd)return;
   featuredProduct=product;
+  if(!PRODUCT_SLUG){
+    const direct=document.querySelector('#ac-hero-direct');
+    if(direct)direct.href=productPath(product.slug);
+    document.querySelectorAll('#featured [data-size-guide],#lookbook [data-size-guide]').forEach(a=>{
+      a.dataset.sizeGuide=product.slug;
+      a.dataset.sizeTitle=shortName(product.name);
+    });
+  }
   if(PRODUCT_SLUG){
     const schema=document.querySelector('#ac-product-detail-schema');
     const url='https://apocalypsecloset.com'+productPath(product.slug);
@@ -538,16 +565,16 @@ function displayCart(cart){
   model.cartItems(cart).forEach(item=>{
     const v=item.variant,q=Number(item.quantity||0);if(!v)return;
     const li=el('li','');const details=el('div','ac-cart-item-details');
-    const src=model.photos(v.images)[0]||variantPhotos.get(v.id);
-    if(src){const image=el('img','ac-cart-photo');image.src=src;image.alt=shortName(variantNames.get(v.id)||v.name)+' — '+model.color(v);image.width=76;image.height=96;image.loading='lazy';image.decoding='async';li.append(image);}else li.classList.add('ac-cart-no-photo');
-    const name=variantNames.get(v.id)||v.name||'Apocalypse Closet item';
-    details.append(el('strong','',shortName(name)),el('div','ac-cart-variant',[model.color(v),model.size(v)].join(' / ')));
+    const src=model.photos(v.images)[0]||variantPhotos.get(v.id)||(v.sku&&variantPhotos.get(v.sku));
+    const displayName=cleanCartName(v);
+    if(src){const image=el('img','ac-cart-photo');image.src=src;image.alt=displayName+' — '+model.color(v);image.width=76;image.height=96;image.loading='lazy';image.decoding='async';li.append(image);}else li.classList.add('ac-cart-no-photo');
+    details.append(el('strong','',displayName),el('div','ac-cart-variant',[model.color(v),model.size(v)].join(' / ')));
     const controls=el('div','ac-cart-quantity');
     const label=el('label','','QUANTITY');
     const input=el('input');input.type='number';input.min='1';input.max='99';input.step='1';input.value=String(q);
-    input.setAttribute('aria-label','Quantity for '+name+' '+model.color(v)+' '+model.size(v));label.append(input);
+    input.setAttribute('aria-label','Quantity for '+displayName+' '+model.color(v)+' '+model.size(v));label.append(input);
     const update=el('button','','UPDATE');update.type='button';
-    const remove=el('button','','REMOVE');remove.type='button';remove.setAttribute('aria-label','Remove '+name+' '+model.color(v)+' '+model.size(v));
+    const remove=el('button','','REMOVE');remove.type='button';remove.setAttribute('aria-label','Remove '+displayName+' '+model.color(v)+' '+model.size(v));
     update.addEventListener('click',()=>{
       const n=Number(input.value);
       if(!Number.isInteger(n)||n<1||n>99){input.reportValidity();say(cartStatus,'Choose a whole quantity from 1 to 99.');return;}
