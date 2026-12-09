@@ -61,7 +61,7 @@ function purchaseRoute(ready){
     direct.classList.toggle('ac-direct-secondary',ready);
     say(direct,ready?'View product ↗':'BUY NOW ↗');
   }
-  if(final){
+  if(final && PRODUCT_SLUG){
     final.href=ready?'#choose-size':productPath(FEATURED_SLUG);
     say(final,ready?'CHOOSE YOUR SIZE ↗':'BUY NOW ↗');
     final.toggleAttribute('data-return-to-buy',ready);
@@ -362,7 +362,6 @@ function createCard(p,index){
   photo.href=productPath(p.slug);
   photo.setAttribute('aria-label','View '+p.name);media.append(photo);
   const body=el('div','ac-product-body');
-  body.append(el('p','ac-product-type','APOCALYPSE CLOSET / ORIGINAL'));
   const title=el('h3','ac-product-title');const link=el('a','',shortName(p.name));link.href=photo.href;title.append(link);body.append(title);
   const min=lowest(p),price=el('strong','ac-product-price',min?'FROM '+priceOf(min):'Unavailable');body.append(price);
   body.append(el('p','ac-product-fit',model.colors(p).join(' / ')+' · Made to order'));
@@ -567,27 +566,39 @@ function displayCart(cart){
     const li=el('li','');const details=el('div','ac-cart-item-details');
     const src=model.photos(v.images)[0]||variantPhotos.get(v.id)||(v.sku&&variantPhotos.get(v.sku));
     const displayName=cleanCartName(v);
-    if(src){const image=el('img','ac-cart-photo');image.src=src;image.alt=displayName+' — '+model.color(v);image.width=76;image.height=96;image.loading='lazy';image.decoding='async';li.append(image);}else li.classList.add('ac-cart-no-photo');
+    if(src){
+      const image=el('img','ac-cart-photo');
+      image.src=src;image.alt=displayName+' — '+model.color(v);
+      image.width=72;image.height=92;image.loading='eager';image.decoding='async';
+      li.append(image);
+    }else li.classList.add('ac-cart-no-photo');
     details.append(el('strong','',displayName),el('div','ac-cart-variant',[model.color(v),model.size(v)].join(' / ')));
     const controls=el('div','ac-cart-quantity');
-    const label=el('label','','QUANTITY');
-    const input=el('input');input.type='number';input.min='1';input.max='99';input.step='1';input.value=String(q);
-    input.setAttribute('aria-label','Quantity for '+displayName+' '+model.color(v)+' '+model.size(v));label.append(input);
-    const update=el('button','','UPDATE');update.type='button';
-    const remove=el('button','','REMOVE');remove.type='button';remove.setAttribute('aria-label','Remove '+displayName+' '+model.color(v)+' '+model.size(v));
-    update.addEventListener('click',()=>{
-      const n=Number(input.value);
-      if(!Number.isInteger(n)||n<1||n>99){input.reportValidity();say(cartStatus,'Choose a whole quantity from 1 to 99.');return;}
-      changeCart(item,n);
-    });
-    remove.addEventListener('click',()=>changeCart(item,0));controls.append(label,update,remove);details.append(controls);
-    li.append(details,el('span','',money(Number(v.unitPrice?.value||0)*q,v.unitPrice?.currency||'USD')));cartList.append(li);
+    const stepper=el('div','ac-qty-stepper');
+    stepper.setAttribute('role','group');
+    stepper.setAttribute('aria-label','Quantity for '+displayName+' '+model.color(v)+' '+model.size(v));
+    const dec=el('button','','−');dec.type='button';dec.disabled=q<=1;
+    dec.setAttribute('aria-label','Decrease quantity for '+displayName);
+    const qtyVal=el('span','ac-qty-value',String(q));
+    qtyVal.setAttribute('aria-live','polite');
+    const inc=el('button','','+');inc.type='button';inc.disabled=q>=99;
+    inc.setAttribute('aria-label','Increase quantity for '+displayName);
+    dec.addEventListener('click',()=>{if(q>1)changeCart(item,q-1);});
+    inc.addEventListener('click',()=>{if(q<99)changeCart(item,q+1);});
+    stepper.append(dec,qtyVal,inc);
+    const remove=el('button','ac-cart-remove','Remove');remove.type='button';
+    remove.setAttribute('aria-label','Remove '+displayName+' '+model.color(v)+' '+model.size(v));
+    remove.addEventListener('click',()=>changeCart(item,0));
+    controls.append(stepper,remove);
+    details.append(controls);
+    li.append(details,el('span','ac-cart-item-price',money(Number(v.unitPrice?.value||0)*q,v.unitPrice?.currency||'USD')));
+    cartList.append(li);
   });
   say(subtotal,money(cartTotal(cart),'USD'));
   checkout.href=CHECKOUT_BASE+'/checkout/?'+new URLSearchParams({cartCurrency:'USD',cartId:cart.id||''}).toString();
   checkout.hidden=!cart.id||!countItems(cart);
   document.querySelector('#ac-continue-shopping').hidden=false;
-  say(cartStatus,countItems(cart)?'Shipping and any applicable taxes are calculated during secure checkout.':'Your bag is empty.');
+  say(cartStatus,countItems(cart)?'Shipping and applicable taxes are calculated at checkout.':'Your bag is empty. Pick a tee to get started.');
 }
 async function changeCart(item,quantity){
   if(busy)return;const id=cartId||getStoredCart();if(!id)return;

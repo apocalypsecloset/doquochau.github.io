@@ -6,156 +6,199 @@
   },
   "link_mode": "product",
   "products": {
-    "silent-chaos": {
-      "name": "Silent Chaos Angel Tee",
+    "cathedral": {
+      "name": "Cathedral — Gothic Arch T-Shirt",
       "price": "From $29.99",
-      "img": "/assets/img/cta-silent-chaos-480x640.webp",
-      "alt": "Silent Chaos gothic angel graphic tee in black",
-      "home_anchor": "#featured",
-      "product_url": "https://apocalypsecloset.com/products/silence-is-the-loudest-warning-gothic-angel-graphic-tee-2/",
+      "img": "https://imgproxy.fourthwall.dev/8eRU0-3MHvY31M_9SmR_KIZNBVtpbjvqrPZJBm4UVXU/w:1920/sm:1/enc/hiTZ6KcQcqNpci41/GrjqpNfYqov2IMUO/jGVD2eebcIgLymnh/Qt4quhQbXGw_eq8u/FgXywUeuUKR-toOw/W0oWe1OQgS1zQy7y/_-sawWMbzvXFtuT2/LqUHcYCihDRpbciX/lgpXtZ19NNFFVlna/X6Qg0x1FdQMl3R3o/wvWZZD3EvQMmGejK/CIXH1f9aFKFXx-7F/2GAZSyfty1eBfLwF/8LnBkCKpaEc7e9Cz/5FvZziDj7CU.webp",
+      "alt": "Cathedral — Gothic Arch T-Shirt in black",
+      "home_anchor": "#shop",
+      "product_url": "https://apocalypsecloset.com/products/cathedral-gothic-arch-t-shirt-2/",
       "description": {
-        "en": "Angel artwork, thorns and distressed lettering.",
-        "vi": "Hình thiên thần, gai và chữ hiệu ứng cũ."
+        "en": "Gothic cathedral facade in mist inside a barbed pointed arch.",
+        "vi": "Mặt tiền nhà thờ gothic trong sương và khung vòm gai nhọn."
+      }
+    },
+    "serpent-blade": {
+      "name": "Serpent Blade — Coiled Sword Tee",
+      "price": "From $29.99",
+      "img": "https://imgproxy.fourthwall.dev/GuEOdVtlAxIbnRjzh5V0y4FDDPob6B5hPUqOlCrGlco/w:1920/sm:1/enc/xVMIrFbz9hfUC4Cs/1uxUiRGJf0e2Be8g/DPLHGGJtr60K92Wj/Kdlsf0yufIO5Aiy6/HDNSTrRmXBUAWuUr/xnRxY0IkWBklJAoX/TgpDD5kIuOVvjFtZ/uDZlGtT5NtksuMQX/oS-cszuhiWw4QOwl/3v5coBlWNOqrtuTt/TK1VPSKQ5D4TZKvN/_RuMWA79k0EVaRBW/iXAUW1i0as8YSfp_/lTMidxyXt_7Y0IGv/pKHJJhWI8z8.webp",
+      "alt": "Serpent Blade — Coiled Sword Tee in black",
+      "home_anchor": "#shop",
+      "product_url": "https://apocalypsecloset.com/products/serpent-blade-coiled-sword-tee/",
+      "description": {
+        "en": "Upright gothic sword wrapped in a coiled serpent.",
+        "vi": "Thanh kiếm gothic dựng đứng quấn quanh bởi hình rắn sắc nét."
+      }
+    },
+    "hourglass": {
+      "name": "Hourglass — Ruined Tower Graphic Tee",
+      "price": "From $29.99",
+      "img": "https://imgproxy.fourthwall.dev/3xvohFZbP00jcRspLnaNbBwjUA97zCN0NxXTwo2piA4/w:1920/sm:1/enc/iUWmtajUdYfeL9jo/lsYQAiwANeASviCo/ERQ3La-lVzWvWBEt/PikYHXDH0p1GiamS/MRq9jbOdu8_ob-jB/gw5_nBgZDiP7cFCd/dLd2n7NzXZGT8NNn/ExEyj3rRhVkfzfaf/N-xNuW2l8J49xFNS/Of4aUdsIRMJmFCRh/mTLlmYFmueVuK6Bu/CunZ_r1fGYMWeXhN/2NDXThSEGV2LfAdC/dOeEEoXOlv6K-irA/beUb74OvAwM.webp",
+      "alt": "Hourglass — Ruined Tower Graphic Tee in black",
+      "home_anchor": "#shop",
+      "product_url": "https://apocalypsecloset.com/products/hourglass-ruined-tower-graphic-tee/",
+      "description": {
+        "en": "Antique hourglass bound in thorns beneath a ruined bell tower.",
+        "vi": "Đồng hồ cát cổ quấn gai dưới tháp chuông đổ nát."
+      }
+    },
+    "all-seeing-eye": {
+      "name": "All-Seeing Eye — Thorn Medallion Tee",
+      "price": "From $29.99",
+      "img": "https://imgproxy.fourthwall.dev/AGYvzz_MTmcHTmxApfJhnVq8E3bZqhnsSidb0j6zFRc/w:1920/sm:1/enc/w3fP-_0KDBJ5XkBz/yiy1IjyDodfVkCIW/l3LVsh3NLFMQr6fK/xTDmK3xBcaE9Dm4n/_F2wTWwFswMgJm3O/ldukMrdPHgQ5GiSH/ya24BqsFzZATGtSS/Toa9fGUTpvnNpoD0/t0LdNsts9Rme3GgH/8Nu8wEVxcTIiDGwS/AeSMjcZyZka5R3Oi/F1raAvBbS5tXGh7f/nEuP8FGNS-kfhlwa/8CgSMEuXa-5UksBa/LliF8EHaeyI.webp",
+      "alt": "All-Seeing Eye — Thorn Medallion Tee in black",
+      "home_anchor": "#shop",
+      "product_url": "https://apocalypsecloset.com/products/all-seeing-eye-thorn-medallion-tee/",
+      "description": {
+        "en": "Carved stone eye framed in a thorny circular medallion.",
+        "vi": "Con mắt chạm đá trong khung huy chương gai tròn."
+      }
+    },
+    "crowned-skull": {
+      "name": "Crowned Skull — Thorns & Roses T-Shirt",
+      "price": "From $29.99",
+      "img": "https://imgproxy.fourthwall.dev/AQsnbwyrW62_iZ0CmTdNnlXJd4XWa_dG_pqYeeNCHFY/w:1920/sm:1/enc/k2madyKNpb-jPxI7/CCnZW9t8Tt8Y5-oo/AnScH4dxACwxUY-p/R2jS_ZA8ROgvWcEM/Ucd5dNivQiLYc4Nj/c54ve1GwQhEmvDYm/C-WOUfmeb6L0QxUG/9t9dMZQlbFaHsC1L/SdNramsCALLs6W9M/FvbtvlbGmC7LqspN/GN9TlUyjD24AUD5h/Lby3UGeEHHoC437B/RgmubccdFJAKeYhp/UcyZUmcaaLRp93Mt/qlEBGixIUbI.webp",
+      "alt": "Crowned Skull — Thorns & Roses T-Shirt in black",
+      "home_anchor": "#shop",
+      "product_url": "https://apocalypsecloset.com/products/crowned-skull-thorns-roses-t-shirt/",
+      "description": {
+        "en": "Stone skull wearing a crown of tangled thorns and dark roses.",
+        "vi": "Đầu lâu chạm đá đội vương miện gai và hoa hồng tối."
+      }
+    },
+    "ruins-gate": {
+      "name": "Ruins Gate — Monochrome Print Tee",
+      "price": "From $29.99",
+      "img": "https://imgproxy.fourthwall.dev/moBiILr760gkF1pChnHpTQPqw4KT31exZbni0HZ23U4/w:1920/sm:1/enc/E62F2BAjrz-CdCIs/UoNzXuLnZ66i5BY4/ZGXiw6Ff2GCcmY_u/WOAzMPthiMU7492q/P3hfVN1ZnwgSHJsh/SIGeIm051P1nk8h3/wQDPTPKI0oCJGOrg/9Cb1akC0aTZjKaI7/U0Gg1daOBMU5jxA_/83-rY2mwq011-PxA/0KIKE-M38AyVu71B/dxVxmKoeI1q2EOM2/0PsS1TW_xp5FeU4q/GwqEkQMQND7hkwiG/0Ysgv5khDsI.webp",
+      "alt": "Ruins Gate — Monochrome Print Tee in black",
+      "home_anchor": "#shop",
+      "product_url": "https://apocalypsecloset.com/products/ruins-gate-monochrome-print-tee/",
+      "description": {
+        "en": "Weathered stone columns and thorny vines leading to a foggy archway.",
+        "vi": "Cột đá cổ và dây gai dẫn vào cổng vòm trong sương."
       }
     },
     "thorn-heart": {
-      "name": "Thorn Heart Graphic Tee",
+      "name": "Thorn Heart — Altar Graphic Tee",
       "price": "From $29.99",
-      "img": "/assets/img/cta-thorn-heart-480x640.webp",
-      "alt": "Thorn Heart gothic graphic tee in black",
-      "home_anchor": "#shop",
+      "img": "https://imgproxy.fourthwall.dev/zPaKLF4D60K_8df8j4ZmtEe1UoSATSPg2M39YOQu87U/w:1920/sm:1/enc/2SWUHPvtwZZqIkPV/FDgMuGrhiPXbaEEv/qbAJf0bnyjUWkLM6/c4UM6Qlzq6nd-FJc/TqRiQb1zb9Wgnhce/EMC2THpP3aqYgSpm/gbtBtF_DRJMqB8EH/4No17tp8fi_jfzRQ/yXwSdoXSL3vvNlr1/YHMkOxhNDfhRCFCP/2D1pO43jIVMgsSz8/Eh0NXO_44h51Wfqw/HjLD_BI5KmjII-be/n2LVCRmpS7x9Uj_h/8Jf4hScnaHA.webp",
+      "alt": "Thorn Heart — Altar Graphic Tee in black",
+      "home_anchor": "#featured",
       "product_url": "https://apocalypsecloset.com/products/cathedral-gothic-arch-t-shirt/",
       "description": {
-        "en": "An anatomical heart framed by thorns and roses.",
-        "vi": "Trái tim giải phẫu, gai và hoa hồng."
+        "en": "Anatomical stone heart bound in thorny vines on a candlelit crypt altar.",
+        "vi": "Trái tim chạm đá quấn dây gai trên bệ đá và ánh nến."
+      }
+    },
+    "midnight-moth": {
+      "name": "Midnight Moth Heavyweight Graphic Tee",
+      "price": "From $29.99",
+      "img": "https://imgproxy.fourthwall.dev/q-NScPDC-QJYg7ur0FFzxNBNWN2TnGpYeSV5kFpyu-0/w:1920/sm:1/enc/D-rW39pAyi3GKs2V/x9TGi4fc0GBhubrx/KOP3MrPx3WgOhBHW/yJNUBHAE9zaSYgBB/BJPz3K_wgLPD0thh/DTauLRi6b_z9ahox/lqpWlj5Y1fEMQRJq/KgXMEepPF7iTbrF2/McUON2j_O5eh3GPD/u3QNmI7yN8yaeGWV/GBLH7o40kyLTYpIS/zweAuVtx0si4SH_P/hss79X9CO20gj_d0/YlQ1JVpIkMRSm1os/Iz6XU4b7P5c.webp",
+      "alt": "Midnight Moth Heavyweight Graphic Tee in black",
+      "home_anchor": "#shop",
+      "product_url": "https://apocalypsecloset.com/products/midnight-moth-heavyweight-gothic-graphic-tee/",
+      "description": {
+        "en": "Night moth over a cracked tombstone with thorny vines and a candle.",
+        "vi": "Bướm đêm trên bia đá nứt cùng dây gai và ngọn nến đơn."
+      }
+    },
+    "silence-angel": {
+      "name": "Silence Is The Loudest Warning — Angel Tee",
+      "price": "From $29.99",
+      "img": "https://imgproxy.fourthwall.dev/eKh_our0U7PiF6ly-NtJPD94wl2KVDO_xf3DtMZHNiI/w:1920/sm:1/enc/FRYhf5fALkfZDv4Q/1z_Cyrn1mZfJA7ZA/SyfwtNVnZal7kvCT/4rdPEMMO-xiE5tys/nkN8daXiW0arh8x5/cle1npCVbveQgsL0/8pcRro7UQte42EDk/jEDFddE-AvMf_5g9/IdLGsjZQmOzYIjlu/2h3eCzP3HFDYz9YI/W1oBAekVRJaSjDyP/7b8xrdl_Zepsoqye/jviIYZfjrpZ7LGQB/VfN4U0PtnEmJdWat/mDtjtcu-OwM.webp",
+      "alt": "Silence Is The Loudest Warning — Angel Tee in black",
+      "home_anchor": "#shop",
+      "product_url": "https://apocalypsecloset.com/products/silence-is-the-loudest-warning-gothic-angel-graphic-tee-2/",
+      "description": {
+        "en": "Weathered stone angel wrapped in chains and thorns inside ruined arches.",
+        "vi": "Tượng thiên thần đá quấn xích và gai giữa vòm cổ đổ nát."
       }
     }
   },
-  "default_product": "silent-chaos",
+  "default_product": "thorn-heart",
   "product_by_keyword": {
-    "thorn-heart": [
-      "romantic",
-      "rose",
-      "heart",
-      "lace",
-      "dark-feminine",
-      "victorian",
-      "vampire",
-      "ren",
-      "hoa-hong",
-      "lang-man"
-    ],
-    "silent-chaos": [
-      "grunge",
-      "punk",
-      "angel",
-      "alternative",
-      "streetwear",
-      "baddie",
-      "tee",
-      "graphic",
-      "ao-thun"
-    ]
+    "crowned-skull": ["skull", "rose", "hoa-hong", "metal", "rock", "heavy"],
+    "thorn-heart": ["romantic", "heart", "lace", "dark-feminine", "victorian", "vampire", "ren", "lang-man"],
+    "cathedral": ["cathedral", "goth", "gothic", "trad-goth", "architecture", "nha-tho"],
+    "midnight-moth": ["moth", "grunge", "flannel", "whimsigoth", "fairy-grunge", "layered", "layering"],
+    "serpent-blade": ["punk", "baddie", "edgy", "streetwear", "y2k", "cyber", "leather", "boots", "ca-tinh"],
+    "hourglass": ["academia", "dark-academia", "vintage", "retro", "autumn", "fall", "winter", "co-dien"],
+    "all-seeing-eye": ["witch", "witchy", "occult", "celestial", "mystic", "symbol", "boho", "emo"],
+    "ruins-gate": ["minimal", "minimalist", "monochrome", "all-black", "capsule", "do-den", "toi-gian"],
+    "silence-angel": ["angel", "alternative", "alt-fashion", "graphic", "tee", "t-shirt", "ao-thun"]
   },
   "email_form_action": "",
   "copy": {
     "en": {
-      "shop_label": "Original graphic tees by Apocalypse Closet",
-      "top_button": "Shop this tee",
-      "top_note": "Choose your size in our shop. Shipping and tax at checkout.",
-      "mid_kicker": "A tee to build an outfit around",
-      "mid_text": "If a graphic tee fits the look you have in mind, explore this original design and compare it with pieces you already own.",
+      "shop_label": "Drop 001 graphic tees by Apocalypse Closet",
+      "top_button": "View sizes & colors",
+      "top_note": "6.1 oz Comfort Colors cotton · S–4XL · Made to order.",
+      "mid_kicker": "Drop 001 · Heavyweight 6.1 oz Cotton",
+      "mid_text": "Front-only monochrome artwork on Comfort Colors ring-spun cotton. Compare the flat-lay chart with a tee you own before picking a size.",
       "mid_button": "See sizes & product details",
-      "product_detail": "S–4XL · Made to order",
-      "fit_note": "Compare garment measurements on the product page before choosing a size.",
-      "end_kicker": "Apocalypse Closet · Original artwork",
-      "end_title": "Which print would you wear?",
-      "end_text": "An angel graphic or a thorn-wrapped heart. Choose the artwork you like, then check the fit and current options in our shop.",
-      "end_product_link": "See sizes & price",
-      "end_button": "Compare both tees",
-      "order_note": "Prices in USD. Shipping and taxes are shown at checkout. Each tee is made after you order.",
-      "top_title_line1": "Dark artwork.",
-      "top_title_line2": "Your kind of statement."
+      "product_detail": "Black / True Navy / Graphite / White · S–4XL",
+      "fit_note": "Printed to order. Shipping and taxes are shown before payment.",
+      "end_kicker": "Apocalypse Closet · Drop 001 (9 Original Designs)",
+      "end_title": "Shop the Drop 001 Graphic Tees",
+      "end_text": "Nine monochrome gothic prints on heavyweight 6.1 oz garment-dyed cotton in 4 colors and sizes S–4XL.",
+      "end_product_link": "View tee",
+      "end_button": "Browse all 9 Drop 001 designs",
+      "order_note": "Prices in USD. Shipping and taxes are calculated at checkout. Each tee is printed to order.",
+      "top_title_line1": "Drop 001 Graphic Tee",
+      "top_title_line2": "6.1 oz Comfort Colors Cotton"
     },
     "vi": {
-      "shop_label": "Áo thun thiết kế của Apocalypse Closet",
-      "top_button": "Mua mẫu áo này",
-      "top_note": "Chọn size tại shop. Phí vận chuyển và thuế tính khi thanh toán.",
-      "mid_kicker": "Gợi ý áo để phối cùng đồ bạn có",
-      "mid_text": "Nếu bạn đang tìm một chiếc áo graphic cho outfit của mình, xem thử thiết kế này và cách phối với đồ sẵn có.",
+      "shop_label": "Áo thun Drop 001 thiết kế bởi Apocalypse Closet",
+      "top_button": "Xem size & màu áo",
+      "top_note": "Cotton Comfort Colors 6.1 oz · Size S–4XL · In theo đơn.",
+      "mid_kicker": "Drop 001 · Cotton dày 6.1 oz",
+      "mid_text": "Hình in đơn sắc mặt trước trên phôi Comfort Colors ring-spun cotton. So sánh bảng số đo áo trải phẳng với áo sẵn có trước khi chọn size.",
       "mid_button": "Xem size và chi tiết áo",
-      "product_detail": "Size S–4XL · Sản xuất theo đơn",
-      "fit_note": "So sánh số đo áo trên trang sản phẩm trước khi chọn size.",
-      "end_kicker": "Apocalypse Closet · Thiết kế gốc",
-      "end_title": "Bạn muốn phối đồ với mẫu áo nào?",
-      "end_text": "Hình thiên thần hay trái tim quấn gai? Chọn hình in hợp gu bạn, rồi xem bảng số đo và các tùy chọn hiện có tại shop.",
-      "end_product_link": "Xem size và giá",
-      "end_button": "So sánh hai mẫu áo",
-      "order_note": "Giá tính bằng USD. Phí vận chuyển và thuế hiển thị khi thanh toán. Áo được sản xuất sau khi bạn đặt.",
-      "top_title_line1": "Hình in gothic.",
-      "top_title_line2": "Chất riêng của bạn."
+      "product_detail": "Black / True Navy / Graphite / White · Size S–4XL",
+      "fit_note": "Sản xuất theo đơn. Phí vận chuyển và thuế hiển thị trước khi thanh toán.",
+      "end_kicker": "Apocalypse Closet · Drop 001 (9 Thiết Kế Gốc)",
+      "end_title": "Khám Phá 9 Mẫu Áo Thun Drop 001",
+      "end_text": "9 hình in gothic đơn sắc trên cotton dày 6.1 oz garment-dyed, 4 màu, size S–4XL.",
+      "end_product_link": "Xem mẫu áo",
+      "end_button": "Xem đủ 9 mẫu áo Drop 001",
+      "order_note": "Giá tính bằng USD. Phí vận chuyển và thuế hiển thị tại bước thanh toán. Áo được sản xuất sau khi đặt.",
+      "top_title_line1": "Áo Thun Graphic Drop 001",
+      "top_title_line2": "Cotton Comfort Colors 6.1 oz"
     }
   },
   "topic_lines": {
     "en": [
       {
-        "keywords": [
-          "romantic",
-          "victorian",
-          "vampire",
-          "lace"
-        ],
-        "mid_kicker": "A graphic for dark romantic outfits",
-        "mid_text": "Try the Thorn Heart artwork with a dark skirt or a lace layer. Keep the surrounding pieces simple so the heart graphic stays in view."
+        "keywords": ["romantic", "victorian", "vampire", "lace"],
+        "mid_kicker": "Dark Romantic Graphic Tee · Drop 001",
+        "mid_text": "Pair this monochrome altar print with a dark midi skirt, lace sleeves, or structured outerwear so the chest graphic stays framed."
       },
       {
-        "keywords": [
-          "grunge",
-          "punk",
-          "flannel"
-        ],
-        "mid_kicker": "A graphic for your next grunge outfit",
-        "mid_text": "Pair the angel graphic with worn denim or an open overshirt. Leave the front print visible and compare the tee measurements before choosing your fit."
+        "keywords": ["grunge", "punk", "flannel"],
+        "mid_kicker": "Heavyweight Grunge Graphic Tee · Drop 001",
+        "mid_text": "Layer under an open flannel or weathered denim jacket. The 6.1 oz garment-dyed cotton holds a relaxed drape without twisting."
       },
       {
-        "keywords": [
-          "goth",
-          "graphic",
-          "tee",
-          "streetwear"
-        ],
-        "mid_text": "Let the artwork be the focal point, then build around it with your own jeans, trousers or layers. Check the garment measurements for the fit you want."
+        "keywords": ["goth", "graphic", "tee", "streetwear"],
+        "mid_kicker": "Gothic Graphic Tee · Drop 001",
+        "mid_text": "Start with the front graphic, then build around it with straight trousers, faded denim, or one open outer layer."
       }
     ],
     "vi": [
       {
-        "keywords": [
-          "romantic",
-          "victorian",
-          "vampire",
-          "lang-man",
-          "hoa-hong"
-        ],
-        "mid_kicker": "Một điểm nhấn cho outfit gothic lãng mạn",
-        "mid_text": "Thử phối Thorn Heart với chân váy tối màu hoặc một lớp ren. Giữ các món còn lại đơn giản để hình trái tim trên áo nổi bật."
+        "keywords": ["romantic", "victorian", "vampire", "lang-man", "hoa-hong"],
+        "mid_kicker": "Áo Graphic Gothic Lãng Mạn · Drop 001",
+        "mid_text": "Phối hình in đơn sắc này cùng chân váy tối màu hoặc lớp ren mỏng, giữ phần áo khoác mở để hình in trước ngực làm điểm nhấn."
       },
       {
-        "keywords": [
-          "grunge",
-          "punk",
-          "flannel"
-        ],
-        "mid_kicker": "Gợi ý áo cho outfit grunge",
-        "mid_text": "Phối hình in thiên thần với jeans hoặc sơ mi khoác ngoài mở cúc. Giữ rõ hình in phía trước và xem số đo áo để chọn dáng mặc bạn thích."
+        "keywords": ["grunge", "punk", "flannel"],
+        "mid_kicker": "Áo Thun Grunge Cotton Dày · Drop 001",
+        "mid_text": "Mặc dưới sơ mi flannel mở cúc hoặc denim bạc màu. Phôi cotton 6.1 oz giữ phom suông thoải mái khi layer."
       },
       {
-        "keywords": [
-          "goth",
-          "ao-thun",
-          "graphic",
-          "streetwear"
-        ],
-        "mid_text": "Để hình in làm điểm nhấn, rồi phối với jeans, quần dài hoặc áo khoác bạn có sẵn. Xem số đo áo trước khi chọn size."
+        "keywords": ["goth", "ao-thun", "graphic", "streetwear"],
+        "mid_kicker": "Áo Thun Graphic Gothic · Drop 001",
+        "mid_text": "Lấy hình in mặt trước làm tâm điểm, rồi phối cùng quần ống đứng, denim tối hoặc một lớp khoác ngoài mở."
       }
     ]
   },

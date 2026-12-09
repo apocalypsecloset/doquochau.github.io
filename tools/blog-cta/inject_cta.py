@@ -63,9 +63,29 @@ def matches_keyword(hay, word):
 def pick_product(cfg, slug, title):
     hay = normalized(f"{slug} {title}")
     for pid, words in cfg["product_by_keyword"].items():
-        if any(matches_keyword(hay, w) for w in words):
+        if pid in cfg["products"] and any(matches_keyword(hay, w) for w in words):
             return pid
-    return cfg["default_product"]
+    ids = list(cfg["products"])
+    if not ids:
+        return cfg["default_product"]
+    idx = int(hashlib.sha256(slug.encode("utf-8")).hexdigest()[:8], 16) % len(ids)
+    return ids[idx]
+
+
+def pick_end_trio(cfg, primary_id, slug):
+    ids = list(cfg["products"])
+    others = [i for i in ids if i != primary_id]
+    if len(others) < 2:
+        padded = [primary_id] + others
+        while len(padded) < 3:
+            padded.append(primary_id)
+        return padded[:3]
+    offset = int(hashlib.sha256(slug.encode("utf-8")).hexdigest()[8:16], 16) % len(others)
+    b_id = others[offset]
+    c_id = others[(offset + 3) % len(others)]
+    if c_id == b_id:
+        c_id = others[(offset + 1) % len(others)]
+    return [primary_id, b_id, c_id]
 
 
 def url(cfg, pid, medium, slug, anchor=None):
@@ -134,6 +154,8 @@ def process(path, lang, cfg, tpl, opts):
     intro = re.search(r'<section[^>]*class="[^"]*ac-article-intro[^"]*"[^>]*>.*?</section>', html, re.S)
     if not intro and re.search(r'<article\b', html):
         intro = re.search(r'<p\b[^>]*class="[^"]*\bintro\b[^"]*"[^>]*>.*?</p>', html, re.S)
+    if not intro and re.search(r'<article\b', html):
+        intro = re.search(r'<div[^>]*class="[^"]*article-hero[^"]*"[^>]*>.*?</div>', html, re.S)
     if not intro or "</article>" not in html:
         return None, {"skip": "no intro section / no </article> (hub or non-standard page)"}
 
@@ -141,8 +163,8 @@ def process(path, lang, cfg, tpl, opts):
     title_m = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
     title = re.sub(r"<[^>]+>", "", title_m.group(1)) if title_m else slug
     pid = pick_product(cfg, slug, title)
-    a_id, b_id = list(cfg["products"])[:2]
-    P, A, B = cfg["products"][pid], cfg["products"][a_id], cfg["products"][b_id]
+    a_id, b_id, c_id = pick_end_trio(cfg, pid, slug)
+    P, A, B, C = cfg["products"][pid], cfg["products"][a_id], cfg["products"][b_id], cfg["products"][c_id]
     t = cfg["copy"][lang]
 
     if lang == "en" and opts.move_vi_link:
@@ -163,10 +185,11 @@ def process(path, lang, cfg, tpl, opts):
     v = dict(t, p_name=P["name"], p_img=P["img"], p_alt=P["alt"], p_price=price(P), p_description=P["description"][lang],
              a_name=A["name"], a_img=A["img"], a_alt=A["alt"], a_price=price(A), a_description=A["description"][lang],
              b_name=B["name"], b_img=B["img"], b_alt=B["alt"], b_price=price(B), b_description=B["description"][lang],
+             c_name=C["name"], c_img=C["img"], c_alt=C["alt"], c_price=price(C), c_description=C["description"][lang],
              url_top=url(cfg, pid, "top", slug),
              url_mid=url(cfg, pid, "mid", slug),
              url_end=url(cfg, pid, "end", slug, "#shop"),
-             url_end_a=url(cfg, a_id, "end", slug), url_end_b=url(cfg, b_id, "end", slug),
+             url_end_a=url(cfg, a_id, "end", slug), url_end_b=url(cfg, b_id, "end", slug), url_end_c=url(cfg, c_id, "end", slug),
              form_action=cfg.get("email_form_action", ""))
     out = {}
     for name in BLOCKS:
@@ -185,9 +208,10 @@ def process(path, lang, cfg, tpl, opts):
     intro = re.search(r'<section[^>]*class="[^"]*ac-article-intro[^"]*"[^>]*>.*?</section>', html, re.S)
     if not intro:
         intro = re.search(r'<p\b[^>]*class="[^"]*\bintro\b[^"]*"[^>]*>.*?</p>', html, re.S)
-    main = re.search(r'<main\b[^>]*>', html)
-    heading = re.search(r'<h1\b', html)
-    pos_top = main.end() if main and main.end() < intro.start() else heading.start()
+    if not intro:
+        intro = re.search(r'<div[^>]*class="[^"]*article-hero[^"]*"[^>]*>.*?</div>', html, re.S)
+    # Place the compact top CTA right after the article intro so H1 stays above the fold on mobile.
+    pos_top = intro.end()
     pos_mid = preserved_mid if preserved_mid != -1 else find_mid(html, intro.end())
     rp = html.find('class="ac-reading-path"')
     if rp != -1:
