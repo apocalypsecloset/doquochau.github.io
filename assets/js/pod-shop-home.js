@@ -504,8 +504,7 @@ function paintHero(product){
     renderLookbook(product,heroColor.value,v);
     syncMobileBuy();
   }
-  heroColor.onchange=()=>{refresh(true);const v=model.variant(product,heroColor.value,heroSize.value);track('select_variant',{product_slug:product.slug,item_variant:[heroColor.value,heroSize.value||'none'].join(' / '),price:v?Number(v.unitPrice.value):undefined});};
-  heroSize.onchange=()=>{refresh(false);const v=model.variant(product,heroColor.value,heroSize.value);if(v)track('select_variant',{product_slug:product.slug,item_variant:[heroColor.value,heroSize.value].join(' / '),price:Number(v.unitPrice.value)});};
+  heroColor.onchange=()=>refresh(true);heroSize.onchange=()=>refresh(false);
   heroAdd.onclick=async()=>{
     const addSource=heroAdd.dataset.addSource||'hero';
     delete heroAdd.dataset.addSource;

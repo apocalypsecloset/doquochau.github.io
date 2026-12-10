@@ -6,7 +6,7 @@ const model = require('../../assets/js/pod-shop-model.js');
 const root = path.resolve(__dirname, '../..');
 const metaFile = path.join(__dirname, 'products-meta.json');
 const snapshotFile = path.join(__dirname, 'catalog.snapshot.json');
-const JS_VERSION = '20261211ga4';
+const JS_VERSION = '20261211ga4c';
 const TODAY = '2026-12-07';
 
 function esc(str) {
@@ -301,7 +301,7 @@ ${relatedHtml}
 if (location.hostname === 'apocalypsecloset.com' || location.hostname === 'www.apocalypsecloset.com') {
   const analytics = document.createElement('script');
   analytics.defer = true;
-  analytics.src = '/assets/js/analytics-enhancements.min.js?v=20261211ga4';
+  analytics.src = '/assets/js/analytics-enhancements.min.js?v=20261211ga4c';
   document.head.appendChild(analytics);
 }
 </script>

@@ -231,7 +231,7 @@
 function load(src,id){if(document.getElementById(id))return;var s=document.createElement('script');s.id=id;s.src=src;s.defer=true;document.body.appendChild(s)}
 var root=document.getElementById('outfit-filter-root');
 if(root){if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();load('/assets/js/outfit-filter.min.js?v=20260807-perf100','ac-filter-runtime')}},{rootMargin:'700px 0px'});io.observe(root)}else{load('/assets/js/outfit-filter.min.js?v=20260807-perf100','ac-filter-runtime')}}
-var analyticsLoaded=false;function analytics(){if(analyticsLoaded)return;analyticsLoaded=true;load('/assets/js/analytics-enhancements.min.js?v=20261211ga4','ac-analytics-runtime');cleanup()}
+var analyticsLoaded=false;function analytics(){if(analyticsLoaded)return;analyticsLoaded=true;load('/assets/js/analytics-enhancements.min.js?v=20261211ga4c','ac-analytics-runtime');cleanup()}
 var events=['pointerdown','keydown','touchstart'];function cleanup(){events.forEach(function(e){window.removeEventListener(e,analytics,true)})}events.forEach(function(e){window.addEventListener(e,analytics,{once:true,passive:true,capture:true})});
 window.addEventListener('load',function(){window.setTimeout(analytics,8000)},{once:true});
 })();</script>
