@@ -46,10 +46,26 @@ const variantNames = new Map();
 const variantPhotos = new Map();
 const viewedProducts = new Set();
 if(!grid || !dialog || !bagButton || !API || !model) return;
+function readBlogAttr(){
+  if(window.ACBlogAttribution&&typeof window.ACBlogAttribution.get==='function')return window.ACBlogAttribution.get();
+  const ttl=2*60*60*1000;
+  function read(key){
+    try{const x=JSON.parse(sessionStorage.getItem(key)||'null');return x&&typeof x.path==='string'&&Number.isFinite(x.ts)&&Date.now()-x.ts<=ttl?x:null;}catch(_){return null;}
+  }
+  const direct=read('ac_blog_attr_v1');
+  if(direct)return {from_blog:'yes',blog_source_path:direct.path,blog_source_slug:direct.slug||'',blog_source_lang:direct.lang||'en',blog_cta_placement:direct.placement||'cta'};
+  const last=read('ac_last_blog_v1');
+  if(last)return {from_blog:'yes',blog_source_path:last.path,blog_source_slug:last.slug||'',blog_source_lang:last.lang||'en',blog_cta_placement:'assisted'};
+  return {from_blog:'no',blog_source_path:'(none)',blog_source_slug:'(none)',blog_source_lang:'(none)',blog_cta_placement:'(none)'};
+}
 function track(name,payload){
-  if(!['apocalypsecloset.com','www.apocalypsecloset.com'].includes(location.hostname))return;
-  if(window.acTrack)window.acTrack(name,payload);
-  else if(window.gtag)window.gtag('event',name,payload);
+  const isProd=['apocalypsecloset.com','www.apocalypsecloset.com'].includes(location.hostname);
+  const debug=/(?:^|[?&])ac_ga_debug=1(?:&|$)/.test(location.search);
+  if(!isProd&&!debug)return;
+  const enriched=Object.assign({},readBlogAttr(),payload||{});
+  if(window.acTrack)window.acTrack(name,enriched);
+  else if(isProd&&window.gtag)window.gtag('event',name,enriched);
+  else if(debug&&window.console&&console.info)console.info('[AC GA4]',name,enriched);
 }
 function say(element, value){ if(element) element.textContent=value; }
 function money(amount,currency){const n=Number(amount);return Number.isFinite(n) ? new Intl.NumberFormat('en-US',{style:'currency',currency:currency||'USD'}).format(n):'Price at checkout';}
@@ -197,7 +213,7 @@ lightbox?.addEventListener('close',()=>{resetPhotoZoom();photoOpener?.focus({pre
 mobileAdd?.addEventListener('click',()=>{
   if(busy||!featuredProduct)return;
   const v=model.variant(featuredProduct,heroColor.value,heroSize.value);
-  if(v){heroAdd.click();return;}
+  if(v){heroAdd.dataset.addSource='mobile_bar';heroAdd.click();return;}
   document.querySelector('#choose-size').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});
   document.querySelector('.ac-hero-buy-actions input[type="radio"]:not(:disabled)')?.focus({preventScroll:true});
 });
@@ -389,7 +405,7 @@ function createCard(p,index){
   buy.addEventListener('click',async()=>{
     const v=model.variant(p,color.value,size.value);
     if(!v){say(note,'Please choose color and size.');size.focus();return;}
-    await addToCart(v,buy,note,p.name);
+    await addToCart(v,buy,note,p.name,'card',p.slug);
     buy.disabled=!model.variant(p,color.value,size.value);
   });
   body.append(buy,note);card.append(media,body);refresh(false);return card;
@@ -488,11 +504,14 @@ function paintHero(product){
     renderLookbook(product,heroColor.value,v);
     syncMobileBuy();
   }
-  heroColor.onchange=()=>refresh(true);heroSize.onchange=()=>refresh(false);
+  heroColor.onchange=()=>{refresh(true);const v=model.variant(product,heroColor.value,heroSize.value);track('select_variant',{product_slug:product.slug,item_variant:[heroColor.value,heroSize.value||'none'].join(' / '),price:v?Number(v.unitPrice.value):undefined});};
+  heroSize.onchange=()=>{refresh(false);const v=model.variant(product,heroColor.value,heroSize.value);if(v)track('select_variant',{product_slug:product.slug,item_variant:[heroColor.value,heroSize.value].join(' / '),price:Number(v.unitPrice.value)});};
   heroAdd.onclick=async()=>{
+    const addSource=heroAdd.dataset.addSource||'hero';
+    delete heroAdd.dataset.addSource;
     const v=model.variant(product,heroColor.value,heroSize.value);
     if(!v){say(heroStatus,'Please choose color and size.');heroSize.focus();return;}
-    await addToCart(v,heroAdd,heroStatus,product.name);
+    await addToCart(v,heroAdd,heroStatus,product.name,addSource,product.slug);
     heroAdd.disabled=!model.variant(product,heroColor.value,heroSize.value);
     syncMobileBuy();
   };
@@ -609,7 +628,7 @@ async function changeCart(item,quantity){
     await api('/carts/'+encodeURIComponent(id)+'/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     const cart=await api('/carts/'+encodeURIComponent(id));displayCart(cart);
     const delta=quantity-Number(item.quantity||0);
-    if(delta)track(delta>0?'add_to_cart':'remove_from_cart',model.eventForVariant(item.variant,Math.abs(delta),variantNames.get(item.variant.id)));
+    if(delta)track(delta>0?'add_to_cart':'remove_from_cart',Object.assign({add_source:'bag_qty'},model.eventForVariant(item.variant,Math.abs(delta),variantNames.get(item.variant.id))));
   }catch(e){
     if(model.expired(e)){storeCart('');displayCart({items:[]});say(cartStatus,'This bag expired. Add an item to start again.');}
     else{cartNeedsRefresh=true;checkout.hidden=true;retryVisible(true);say(cartStatus,'Could not confirm the update. Your saved bag is kept. Retry loading before making another change.');}
@@ -621,7 +640,7 @@ async function newCartWith(variantId){
   storeCart(cart.id);
   return cart;
 }
-async function addToCart(variant,button,note,productName){
+async function addToCart(variant,button,note,productName,addSource,productSlug){
   const variantId=variant.id;
   if(busy)return;
   busy=true;button.disabled=true;say(note,'ADDING…');
@@ -643,7 +662,7 @@ async function addToCart(variant,button,note,productName){
     // A create response may omit full cart items, so fetch the current cart.
     if(!Array.isArray(cart.items))cart=await api('/carts/'+encodeURIComponent(cartId));
     displayCart(cart);say(note,'ADDED TO BAG');showBag();
-    track('add_to_cart',model.eventForVariant(variant,1,productName));
+    track('add_to_cart',Object.assign({add_source:addSource||'hero',product_slug:productSlug||PRODUCT_SLUG||featuredProduct?.slug||''},model.eventForVariant(variant,1,productName)));
   }catch(e){say(note,'Could not add item. Please try again.');}
   finally{busy=false;button.disabled=false;syncMobileBuy();}
 }
@@ -652,7 +671,12 @@ async function openCart(){
   const stored=cartId||getStoredCart();showBag();
   if(!stored){displayCart({items:[]});return;}
   busy=true;checkout.hidden=true;retryVisible(false);say(cartStatus,'LOADING BAG…');
-  try{const cart=await api('/carts/'+encodeURIComponent(stored));storeCart(stored);displayCart(cart);}
+  try{
+    const cart=await api('/carts/'+encodeURIComponent(stored));storeCart(stored);displayCart(cart);
+    if(countItems(cart)>0){
+      track('view_cart',{currency:'USD',value:cartTotal(cart),items:model.cartItems(cart).filter(i=>i.variant).map(i=>model.ecommerceItem(i.variant,i.quantity,variantNames.get(i.variant.id)))});
+    }
+  }
   catch(e){
     if(model.expired(e)){storeCart('');displayCart({items:[]});say(cartStatus,'Your saved bag expired. Add an item to start again.');}
     else{retryVisible(true);say(cartStatus,'Connection unavailable. Your saved bag is kept. Retry to load its latest contents.');}
@@ -662,7 +686,13 @@ bagButton.addEventListener('click',openCart);
 document.querySelector('#ac-cart-retry')?.addEventListener('click',openCart);
 checkout.addEventListener('click',event=>{
   if(busy||checkout.getAttribute('aria-disabled')==='true'||!currentCart?.id||!countItems(currentCart)){event.preventDefault();return;}
-  track('begin_checkout',{currency:'USD',value:cartTotal(currentCart),items:model.cartItems(currentCart).filter(i=>i.variant).map(i=>model.ecommerceItem(i.variant,i.quantity,variantNames.get(i.variant.id)))});
+  track('begin_checkout',{
+    currency:'USD',
+    value:cartTotal(currentCart),
+    checkout_url:checkout.href,
+    transport_type:'beacon',
+    items:model.cartItems(currentCart).filter(i=>i.variant).map(i=>model.ecommerceItem(i.variant,i.quantity,variantNames.get(i.variant.id)))
+  });
 });
 document.querySelector('#ac-continue-shopping')?.addEventListener('click',()=>dialog.close());
 document.querySelector('#ac-cart-close')?.addEventListener('click',()=>dialog.close());
