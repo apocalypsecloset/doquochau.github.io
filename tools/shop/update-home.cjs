@@ -9,7 +9,7 @@ const metaConfig = JSON.parse(fs.readFileSync(path.join(__dirname, 'products-met
 const products = snapshot.products;
 const metaMap = metaConfig.products;
 const featuredSlug = metaConfig.featuredSlug;
-const JS_VERSION = '20261207drop9';
+const JS_VERSION = '20261211ga4';
 
 function esc(s) {
   return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

@@ -6,7 +6,7 @@ const model = require('../../assets/js/pod-shop-model.js');
 const root = path.resolve(__dirname, '../..');
 const metaFile = path.join(__dirname, 'products-meta.json');
 const snapshotFile = path.join(__dirname, 'catalog.snapshot.json');
-const JS_VERSION = '20261207drop9';
+const JS_VERSION = '20261211ga4';
 const TODAY = '2026-12-07';
 
 function esc(str) {
@@ -125,7 +125,7 @@ function renderProductPage(product, meta, allProducts, allMeta) {
 <html lang="en">
 <head>
 <script>window.dataLayer=window.dataLayer||[];window['ga-disable-G-452MPHT894']=true;window.gtag=function(){if(arguments[0]==='consent')window.dataLayer.push(arguments)};window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});window.__acConsentDefault=true;</script>
-<script defer src="/assets/js/privacy-consent.be365672a02d.js"></script>
+<script defer src="/assets/js/privacy-consent.5a5fe9044fa5.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -301,7 +301,7 @@ ${relatedHtml}
 if (location.hostname === 'apocalypsecloset.com' || location.hostname === 'www.apocalypsecloset.com') {
   const analytics = document.createElement('script');
   analytics.defer = true;
-  analytics.src = '/assets/js/analytics-enhancements.min.js?v=20261116privacy';
+  analytics.src = '/assets/js/analytics-enhancements.min.js?v=20261211ga4';
   document.head.appendChild(analytics);
 }
 </script>
