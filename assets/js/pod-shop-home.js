@@ -6,6 +6,34 @@ const model = window.ACShopModel;
 const CHECKOUT_BASE = 'https://shop.apocalypsecloset.com';
 const PRODUCT_SLUG = document.body.dataset.productSlug || '';
 const FEATURED_SLUG = PRODUCT_SLUG || 'cathedral-gothic-arch-t-shirt';
+const STUDIO_SLUGS = new Set([
+  'cathedral-gothic-arch-t-shirt',
+  'midnight-moth-heavyweight-gothic-graphic-tee',
+  'cathedral-gothic-arch-t-shirt-2',
+  'all-seeing-eye-thorn-medallion-tee',
+  'crowned-skull-thorns-roses-t-shirt',
+  'serpent-blade-coiled-sword-tee',
+  'ruins-gate-monochrome-print-tee',
+  'hourglass-ruined-tower-graphic-tee'
+]);
+function studioGallery(slug, color, fwUrls){
+  const cleanFw = fwUrls.length >= 6 ? fwUrls.filter((_, i) => i !== 1) : fwUrls;
+  if (!STUDIO_SLUGS.has(slug)) return cleanFw;
+  const base = '/assets/studio-pack/web/' + slug + '/';
+  if (color === 'Black') {
+    return [base + 'flatlay-black.webp', base + 'editorial.webp', base + 'macro.webp', ...cleanFw.slice(0, 2)];
+  }
+  if (color === 'White') {
+    return [base + 'flatlay-white.webp', ...cleanFw.slice(0, 3), base + 'macro.webp'];
+  }
+  return [...cleanFw.slice(0, 4), base + 'macro.webp'];
+}
+function studioLookbook(slug, color, fwUrls){
+  const cleanFw = fwUrls.length >= 6 ? fwUrls.filter((_, i) => i !== 1) : fwUrls;
+  if (!STUDIO_SLUGS.has(slug)) return cleanFw;
+  const base = '/assets/studio-pack/web/' + slug + '/';
+  return [base + 'editorial.webp', base + 'flatlay-black.webp', base + 'macro.webp', base + 'flatlay-white.webp', ...(cleanFw[0] ? [cleanFw[0]] : [])];
+}
 const productPath = slug => '/products/'+encodeURIComponent(slug)+'/';
 const grid = document.querySelector('#ac-product-grid');
 const status = document.querySelector('#ac-catalog-status');
@@ -157,15 +185,15 @@ function paintProductPhotos(urls,product,color){
   const main=document.querySelector('#ac-main-photo');
   const thumbnails=document.querySelector('#ac-photo-thumbnails');
   if(!main||!thumbnails)return;
-  // Front-print-only tees place a blank shirt back at index 1; skip it in gallery strips.
-  const displayUrls=urls.length>=6?urls.filter((_,i)=>i!==1):urls;
+  const displayUrls=studioGallery(product?.slug||PRODUCT_SLUG,color,urls);
   lightboxImages=displayUrls;mainPhotoIndex=0;
   function choose(index){
     mainPhotoIndex=index;
     main.querySelector('img,.ac-visual-placeholder')?.remove();
     if(displayUrls[index]){
       const img=el('img');img.src=displayUrls[index];img.alt=product.name+' — '+color+' — view '+(index+1);
-      img.width=800;img.height=950;img.decoding='async';main.prepend(img);
+      if(displayUrls[index].startsWith('/assets/studio-pack/'))img.className='is-studio-photo';
+      img.width=800;img.height=1000;img.decoding='async';main.prepend(img);
     }else main.prepend(el('span','ac-visual-placeholder','PHOTO PENDING — '+color));
     main.disabled=!displayUrls.length;
     thumbnails.querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
@@ -174,7 +202,9 @@ function paintProductPhotos(urls,product,color){
   displayUrls.slice(0,10).forEach((src,index)=>{
     const button=el('button');button.type='button';button.setAttribute('aria-label','Show product photo '+(index+1));
     button.setAttribute('aria-pressed','false');
-    const img=el('img');img.src=src;img.alt='';img.width=68;img.height=68;img.decoding='async';button.append(img);
+    const img=el('img');img.src=src;img.alt='';img.width=68;img.height=68;img.decoding='async';
+    if(src.startsWith('/assets/studio-pack/'))img.className='is-studio-photo';
+    button.append(img);
     button.addEventListener('click',()=>choose(index));thumbnails.append(button);
   });
   thumbnails.hidden=displayUrls.length<2;
@@ -220,12 +250,13 @@ mobileAdd?.addEventListener('click',()=>{
 function renderLookbook(product,chosenColor,chosenVariant){
   if(!lookbook || !lookbookGallery) return;
   const rawUrls=model.colorPhotos(product,chosenColor||model.colors(product)[0],chosenVariant);
-  // Skip index 1 (blank shirt back on front-print-only tees) so Frame 01 always shows artwork.
-  const urls=rawUrls.length>=6?rawUrls.filter((_,i)=>i!==1):rawUrls;
+  const slug=product?.slug||PRODUCT_SLUG;
+  const isStudio=STUDIO_SLUGS.has(slug);
+  const urls=isStudio?studioLookbook(slug,chosenColor||model.colors(product)[0],rawUrls):(rawUrls.length>=6?rawUrls.filter((_,i)=>i!==1):rawUrls);
   if(urls.length<2){lookbook.hidden=true;document.querySelectorAll('a[href="#lookbook"]').forEach(a=>a.hidden=true);return;}
-  const preferred=urls.length>=12?[0,1,2,4,6]:urls.length>=5?[0,1,2,3,4]:urls.map((_,i)=>i);
+  const preferred=isStudio?urls.map((_,i)=>i):(urls.length>=12?[0,1,2,4,6]:urls.length>=5?[0,1,2,3,4]:urls.map((_,i)=>i));
   const picks=preferred.filter(i=>i<urls.length).map(i=>urls[i]);
-  lightboxImages=PRODUCT_SLUG?urls:picks;
+  if(!PRODUCT_SLUG)lightboxImages=picks;
   lookbookGallery.setAttribute('aria-label',shortName(product.name)+' product photographs');
   lookbookGallery.replaceChildren();
   picks.forEach((src,index)=>{
@@ -234,13 +265,17 @@ function renderLookbook(product,chosenColor,chosenVariant){
     button.setAttribute('aria-label','Expand '+shortName(product.name)+' product view '+(index+1));
     const photo=document.createElement('img');
     photo.src=src;
+    if(src.startsWith('/assets/studio-pack/'))photo.className='is-studio-photo';
     photo.alt=shortName(product.name)+' — product photograph '+(index+1);
     photo.loading=index<2?'eager':'lazy';photo.decoding='async';photo.width=560;photo.height=740;
     const label=document.createElement('span');
     label.className='ac-lookbook-shot-label';
     label.textContent='FRAME 0'+(index+1)+' / '+String(picks.length).padStart(2,'0');
     button.append(photo,label);
-    button.addEventListener('click',()=>showLightbox(PRODUCT_SLUG?urls.indexOf(src):index));
+    button.addEventListener('click',()=>{
+      if(!lightboxImages.includes(src))lightboxImages=[...lightboxImages,src];
+      showLightbox(lightboxImages.indexOf(src));
+    });
     lookbookGallery.append(button);
   });
   lookbook.hidden=false;document.querySelectorAll('a[href="#lookbook"]').forEach(a=>a.hidden=false);
@@ -303,7 +338,8 @@ function registerVariants(product){
   (product.variants||[]).forEach(v=>{
     variantNames.set(v.id,product.name);
     if(v.sku)variantNames.set(v.sku,product.name);
-    const photos=model.colorPhotos(product,model.color(v),v);
+    const col=model.color(v);
+    const photos=studioGallery(product.slug,col,model.colorPhotos(product,col,v));
     if(photos[0]){
       variantPhotos.set(v.id,photos[0]);
       if(v.sku)variantPhotos.set(v.sku,photos[0]);

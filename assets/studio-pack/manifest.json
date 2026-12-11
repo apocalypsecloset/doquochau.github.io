@@ -1,0 +1,66 @@
+[
+  {
+    "prefix": "THORN-HEART",
+    "slug": "cathedral-gothic-arch-t-shirt",
+    "title": "Thorn Heart",
+    "tagline": "Every Scar Is a Prayer",
+    "lookLabel": "LOOK 01 \u00b7 DUSK LEATHER",
+    "modelKey": "model_a"
+  },
+  {
+    "prefix": "MIDNIGHT-MOTH",
+    "slug": "midnight-moth-heavyweight-gothic-graphic-tee",
+    "title": "Midnight Moth",
+    "tagline": "Drawn to the Dark",
+    "lookLabel": "LOOK 02 \u00b7 RAW GRUNGE",
+    "modelKey": "model_b"
+  },
+  {
+    "prefix": "CATHEDRAL",
+    "slug": "cathedral-gothic-arch-t-shirt-2",
+    "title": "Cathedral",
+    "tagline": "Faith Burns Quietly",
+    "lookLabel": "LOOK 03 \u00b7 DARK ARCH",
+    "modelKey": "model_c"
+  },
+  {
+    "prefix": "ALL-SEEING-EYE",
+    "slug": "all-seeing-eye-thorn-medallion-tee",
+    "title": "All-Seeing Eye",
+    "tagline": "Nothing Goes Unseen",
+    "lookLabel": "LOOK 04 \u00b7 FLASH GOTH",
+    "modelKey": "model_d"
+  },
+  {
+    "prefix": "CROWNED-SKULL",
+    "slug": "crowned-skull-thorns-roses-t-shirt",
+    "title": "Crowned Skull",
+    "tagline": "All Kings Return to Dust",
+    "lookLabel": "LOOK 05 \u00b7 LEATHER & THORNS",
+    "modelKey": "model_a"
+  },
+  {
+    "prefix": "SERPENT-BLADE",
+    "slug": "serpent-blade-coiled-sword-tee",
+    "title": "Serpent Blade",
+    "tagline": "Strike in Silence",
+    "lookLabel": "LOOK 06 \u00b7 CONCRETE GRUNGE",
+    "modelKey": "model_b"
+  },
+  {
+    "prefix": "RUINS-GATE",
+    "slug": "ruins-gate-monochrome-print-tee",
+    "title": "Ruins Gate",
+    "tagline": "The Gate Stays Open",
+    "lookLabel": "LOOK 07 \u00b7 STONE ARCH",
+    "modelKey": "model_c"
+  },
+  {
+    "prefix": "HOURGLASS",
+    "slug": "hourglass-ruined-tower-graphic-tee",
+    "title": "Hourglass",
+    "tagline": "Time Forgives No One",
+    "lookLabel": "LOOK 08 \u00b7 MIDNIGHT FLASH",
+    "modelKey": "model_d"
+  }
+]

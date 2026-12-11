@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 node_modules/
 audit-output/
+demo-social-pack.html
+assets/studio-pack/social/
+
