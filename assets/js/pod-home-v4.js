@@ -11,23 +11,25 @@ const STORAGE_KEY = 'ac_fourthwall_cart_id';
 
 const STUDIO_PACK = {
   'cathedral-gothic-arch-t-shirt': {
-    Black: ['/assets/home-drop001/thorn-heart-black.webp', '/assets/home-drop001/thorn-heart-black-fit.webp', true, true],
+    Black: ['/assets/home-drop001/thorn-heart-black.webp', '/assets/studio-pack/web/cathedral-gothic-arch-t-shirt/editorial.webp', true, true],
     White: ['/assets/studio-pack/web/cathedral-gothic-arch-t-shirt/flatlay-white.webp', null, true, false]
   },
   'midnight-moth-heavyweight-gothic-graphic-tee': {
     Black: ['/assets/home-drop001/midnight-moth-black.webp', '/assets/home-drop001/midnight-moth-black-fit.webp', true, true],
-    White: ['/assets/studio-pack/web/midnight-moth-heavyweight-gothic-graphic-tee/flatlay-white.webp', null, true, false]
+    White: ['/assets/studio-pack/web/midnight-moth-heavyweight-gothic-graphic-tee/flatlay-white.webp', null, true, false],
+    'True Navy': [null, '/assets/home-drop001/midnight-moth-navy-fit.webp', false, true]
   },
   'cathedral-gothic-arch-t-shirt-2': {
     Black: ['/assets/home-drop001/cathedral-black.webp', '/assets/home-drop001/cathedral-black-fit.webp', true, true],
-    White: ['/assets/studio-pack/web/cathedral-gothic-arch-t-shirt-2/flatlay-white.webp', null, true, false]
+    White: ['/assets/studio-pack/web/cathedral-gothic-arch-t-shirt-2/flatlay-white.webp', '/assets/home-drop001/cathedral-white-fit.webp', true, true]
   },
   'all-seeing-eye-thorn-medallion-tee': {
-    Black: ['/assets/home-drop001/all-seeing-eye-black.webp', '/assets/home-drop001/all-seeing-eye-black-fit.webp', true, true],
-    White: ['/assets/studio-pack/web/all-seeing-eye-thorn-medallion-tee/flatlay-white.webp', null, true, false]
+    Black: ['/assets/home-drop001/all-seeing-eye-black.webp', '/assets/studio-pack/web/all-seeing-eye-thorn-medallion-tee/editorial.webp', true, true],
+    White: ['/assets/studio-pack/web/all-seeing-eye-thorn-medallion-tee/flatlay-white.webp', null, true, false],
+    'Graphite': [null, '/assets/home-drop001/all-seeing-eye-graphite-fit.webp', false, true]
   },
   'crowned-skull-thorns-roses-t-shirt': {
-    Black: ['/assets/home-drop001/crowned-skull-black.webp', '/assets/home-drop001/crowned-skull-black-fit.webp', true, true],
+    Black: ['/assets/home-drop001/crowned-skull-black.webp', '/assets/studio-pack/web/crowned-skull-thorns-roses-t-shirt/editorial.webp', true, true],
     White: ['/assets/studio-pack/web/crowned-skull-thorns-roses-t-shirt/flatlay-white.webp', null, true, false]
   },
   'serpent-blade-coiled-sword-tee': {
@@ -39,12 +41,12 @@ const STUDIO_PACK = {
     White: ['/assets/studio-pack/web/ruins-gate-monochrome-print-tee/flatlay-white.webp', null, true, false]
   },
   'hourglass-ruined-tower-graphic-tee': {
-    Black: ['/assets/home-drop001/hourglass-black.webp', '/assets/home-drop001/hourglass-black-fit.webp', true, true],
+    Black: ['/assets/home-drop001/hourglass-black.webp', '/assets/studio-pack/web/hourglass-ruined-tower-graphic-tee/editorial.webp', true, true],
     White: ['/assets/studio-pack/web/hourglass-ruined-tower-graphic-tee/flatlay-white.webp', null, true, false]
   },
   'silence-is-the-loudest-warning-gothic-angel-graphic-tee-2': {
     Black: ['/assets/home-drop001/silent-warning-black.webp', '/assets/home-drop001/silent-warning-black-fit.webp', true, true],
-    White: ['/assets/home-drop001/silent-warning-white.webp', '/assets/home-drop001/silent-warning-white-fit.webp', true, true]
+    White: ['/assets/home-drop001/silent-warning-white.webp', '/assets/home-drop001/silent-warning-white-womens-fit.webp', true, true]
   }
 };
 
@@ -144,10 +146,11 @@ function resolveColorImages(slug, color){
   const fw = fwMap[color] || [];
   if (studio) {
     return {
-      main: studio[0],
+      main: studio[0] || fw[0] || '',
       alt: studio[1] || fw[1] || fw[0] || studio[0],
-      mainCover: Boolean(studio[2]),
-      altCover: Boolean(studio[1] ? studio[3] : false)
+      mainCover: Boolean(studio[0] && studio[2]),
+      altCover: Boolean(studio[1] && studio[3]),
+      onModel: Boolean(studio[1])
     };
   }
   return {
@@ -164,6 +167,8 @@ function applyCardColor(card, color){
   const imgs = resolveColorImages(slug, color);
   const mainImg = card.querySelector('.v4-img-main');
   const altImg = card.querySelector('.v4-img-alt');
+  const media = card.querySelector('.v4-card-media');
+  const fitButton = card.querySelector('.v4-fit-toggle');
   const label = card.querySelector('.v4-swatch-name');
   const titleText = card.querySelector('.v4-card-title')?.textContent?.trim() || 'Graphic Tee';
   if (mainImg && imgs.main) {
@@ -173,8 +178,13 @@ function applyCardColor(card, color){
   }
   if (altImg && imgs.alt) {
     altImg.src = imgs.alt;
-    altImg.alt = titleText + ' — ' + color + ' alternate view';
+    altImg.alt = titleText + ' — ' + color + (imgs.onModel ? ' on a model' : ' alternate view');
     altImg.classList.toggle('is-cover', imgs.altCover);
+  }
+  media.classList.remove('is-fit-view');
+  if (fitButton) {
+    fitButton.hidden = !imgs.onModel;
+    fitButton.setAttribute('aria-pressed', 'false');
   }
   if (label) label.textContent = color;
   card.querySelectorAll('.v4-swatch').forEach(btn => {
@@ -185,9 +195,22 @@ function applyCardColor(card, color){
 }
 
 function bindCardSwatches(card){
+  const media = card.querySelector('.v4-card-media');
+  const info = card.querySelector('.v4-card-info');
+  const title = card.querySelector('.v4-card-title').textContent.trim();
+  const button = el('button', 'v4-fit-toggle', 'See it on');
+  media.id = 'photo-' + card.dataset.slug;
+  button.type = 'button';
+  button.setAttribute('aria-controls', media.id);
+  button.setAttribute('aria-label', 'See it on: ' + title);
+  button.addEventListener('click', () => {
+    button.setAttribute('aria-pressed', String(media.classList.toggle('is-fit-view')));
+  });
+  info.append(button);
   card.querySelectorAll('.v4-swatch').forEach(btn => {
     btn.addEventListener('click', () => applyCardColor(card, btn.dataset.color));
   });
+  applyCardColor(card, card.querySelector('.v4-swatch.is-selected').dataset.color);
 }
 
 if (grid) {

@@ -363,8 +363,24 @@ img{display:block;max-width:100%}
 }
 .v4-card-media img.is-cover{object-fit:cover;padding:0}
 .v4-card-media img.v4-img-alt{opacity:0;transform:scale(1.03)}
-.v4-card-media:hover img.v4-img-main{opacity:0;transform:scale(1.02)}
-.v4-card-media:hover img.v4-img-alt{opacity:1;transform:scale(1)}
+.v4-card-media.is-fit-view img.v4-img-main{opacity:0;transform:scale(1.02)}
+.v4-card-media.is-fit-view img.v4-img-alt{opacity:1;transform:scale(1)}
+@media(hover:hover){
+  .v4-card-media:hover img.v4-img-main{opacity:0;transform:scale(1.02)}
+  .v4-card-media:hover img.v4-img-alt{opacity:1;transform:scale(1)}
+}
+
+.v4-fit-toggle{
+  margin-top:8px;
+  min-height:36px;
+  padding:6px 9px;
+  border:1px solid var(--line-strong);
+  background:transparent;
+  color:var(--ink);
+  cursor:pointer;
+  font:700 10px/1.2 'Space Mono',monospace;
+}
+.v4-fit-toggle[aria-pressed="true"]{background:var(--ink);color:#090808}
 
 .v4-card-badge{
   position:absolute;
@@ -430,7 +446,7 @@ img{display:block;max-width:100%}
 
 /* SECTION 3: EDITORIAL LOOKBOOK */
 .v4-lookbook-section{background:#0c0a0a}
-.v4-lookbook-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.v4-lookbook-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .v4-look-card{
   position:relative;
   aspect-ratio:3/4;
