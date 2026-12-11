@@ -451,11 +451,7 @@
       return true;
     }
 
-    function trackLoginSuccess(method) {
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', 'login_success', { method: method });
-      }
-    }
+    function trackLoginSuccess() {}
 
     
     onAuthStateChanged(auth, user => {

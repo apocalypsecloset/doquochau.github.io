@@ -456,7 +456,6 @@
       const fromFirestore = closetOutfits.find(x => x.id === id);
       const slug = fromFirestore?.slug || window.__getSlug?.(id);
       if (slug) {
-        if (window.acTrack) window.acTrack('open_outfit', { outfit_id: id, source_page: 'closet', link_url: `/outfits/${slug}.html` });
         window.location.href = `/outfits/${slug}.html`;
       }
     };
@@ -475,7 +474,6 @@
           `${count} OUTFIT${count !== 1 ? 'S' : ''} SAVED`;
         if (count === 0) document.getElementById('empty-state').classList.add('visible');
         showToast('Đã xoá khỏi closet');
-        if (window.acTrack) window.acTrack('remove_saved_outfit', { outfit_id: outfitId, source_page: 'closet' });
       } catch (e) {
         showToast('Lỗi khi xoá. Thử lại nhé!');
       }

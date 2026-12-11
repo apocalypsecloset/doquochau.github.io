@@ -31,14 +31,6 @@
   let dna = loadDNA();
   let lastRanked = [];
 
-  const track = (name, params={}) => {
-    try {
-      if (typeof window.acTrack === 'function') window.acTrack(name, params);
-      else if (typeof window.gtag === 'function') window.gtag('event', name, params);
-      else { window.dataLayer = window.dataLayer || []; window.dataLayer.push({event:name, ...params}); }
-    } catch (_) {}
-  };
-
   function loadDNA(){
     try {
       const v=JSON.parse(localStorage.getItem(DNA_KEY)||'null');
@@ -98,7 +90,6 @@
     quizScores[o.primaryStyle]=(quizScores[o.primaryStyle]||0)+4;
     Object.entries(adjacency[o.primaryStyle]||{}).forEach(([s,w])=>{quizScores[s]=(quizScores[s]||0)+w;});
     quizRound++;
-    track('style_discovery_choice',{round:quizRound,outfit_id:o.id,style:o.primaryStyle});
     if(quizRound>=QUIZ_ROUNDS) finishQuiz(); else nextPair();
   }
   function buildDNA(){
@@ -118,7 +109,6 @@
   }
   function finishQuiz(){
     dna=buildDNA(); saveDNA(dna); renderDNA();
-    track('complete_style_discovery',{top_style:dna.topStyles[0],top_score:dna.percentages[dna.topStyles[0]],rounds:QUIZ_ROUNDS});
   }
   function renderDNA(){
     if(!dna) return;
@@ -135,7 +125,7 @@
     quizRound=0;quizScores=Object.fromEntries(STYLES.map(s=>[s,0]));pickedLooks=[];shownIds=[];currentPair=[];dna=null;
     try{localStorage.removeItem(DNA_KEY);}catch(_){}
     $('#sty-quiz')?.classList.remove('is-hidden');$('#sty-dna')?.classList.remove('is-active');
-    nextPair();track('restart_style_discovery',{source_page:'app_phoi_do'});
+    nextPair();
   }
 
   function selectedValue(group){ return $(`.sty-chip.is-active[data-group="${group}"]`)?.dataset.value || ''; }
@@ -178,7 +168,6 @@
       const signals=[dna?`Style DNA: ${styleLabel(dna.topStyles[0])}`:'',s.occasion,s.bottom,s.footwear,s.complexity].filter(Boolean);
       head.textContent=signals.length?`Xếp hạng theo ${signals.join(' · ')}.`:'Chọn nhu cầu hoặc khám phá Style DNA để cá nhân hóa Match %.';
     }
-    track('complete_outfit_recommender',{top_outfit:list[0]?.o.id||'',top_match:list[0]?.pct||0,occasion:s.occasion||'all',bottom:s.bottom||'all',footwear:s.footwear||'all',complexity:s.complexity||'all',has_style_dna:!!dna});
     if(scroll) $('#sty-results-wrap')?.scrollIntoView({behavior:'smooth',block:'start'});
   }
 
@@ -188,7 +177,6 @@
     const reasons=(r.reasons||[]).slice(0,4);
     content.innerHTML=`<div class="sty-drawer-match">${r.pct?`${r.pct}% MATCH VỚI LỰA CHỌN CỦA BẠN`:'GỢI Ý KHÁM PHÁ'}</div><h3>${o.tag}</h3><div class="sty-drawer-meta">${styleLabel(o.primaryStyle)} · ${(o.filters?.occasions||[]).join(' · ')} · ${o.filters?.color||''}</div><img src="${u.grid}" srcset="${u.mobileHd} 480w, ${u.grid} ${o.width||720}w, ${u.full} ${o.fullWidth||1080}w" sizes="min(440px,92vw)" width="${o.width||720}" height="${o.height||1280}" alt="${o.tag} ${styleLabel(o.primaryStyle)}"><ul class="sty-drawer-list">${(o.coreItems||[]).map(i=>`<li><b>${i.label}</b><span>${i.name}</span></li>`).join('')}</ul><div class="sty-drawer-why"><strong>Vì sao Look này được chọn?</strong><br>${reasons.length?reasons.join(' · '):'Look này đang nằm trong nhóm khám phá từ 136 outfit hiện có.'}</div><div class="sty-drawer-actions"><a href="/outfits/${o.slug}.html" data-track-look="${o.id}">XEM CHI TIẾT LOOK →</a><a href="/outfits/${o.slug}.html#shop-items" data-track-look="${o.id}">XEM CÁC MÓN PHỐI ĐỒ</a><a href="/?utm_source=outfits&utm_medium=shop-link#shop">XEM ÁO APOCALYPSE CLOSET</a></div>`;
     shell.hidden=false;document.body.style.overflow='hidden';$('#sty-drawer-close')?.focus();
-    track('open_stylist_look',{outfit_id:o.id,match:r.pct||0});
   }
   function closeDrawer(){const shell=$('#sty-drawer-shell');if(shell)shell.hidden=true;document.body.style.overflow='';}
   function toast(msg){let t=$('#sty-toast');if(!t)return;t.textContent=msg;t.classList.add('is-show');clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('is-show'),2000);}
@@ -200,12 +188,11 @@
     $('#sty-today-submit')?.addEventListener('click',()=>renderResults(true));
     $('#sty-hero-discover')?.addEventListener('click',()=>{$('#sty-discovery')?.scrollIntoView({behavior:'smooth',block:'start'});});
     $('#sty-hero-recommend')?.addEventListener('click',()=>{$('#sty-today')?.scrollIntoView({behavior:'smooth',block:'start'});});
-    $('#sty-results')?.addEventListener('click',e=>{const q=e.target.closest('[data-quick]');if(q){e.preventDefault();openDrawer(q.dataset.quick);return;}const a=e.target.closest('a[data-track-look]');if(a)track('click_builder_outfit',{outfit_id:a.dataset.trackLook,source_page:'app_phoi_do_v2'});});
-    $('#sty-drawer-shell')?.addEventListener('click',e=>{if(e.target.matches('[data-close-drawer]'))closeDrawer();const a=e.target.closest('a[data-track-look]');if(a)track('click_builder_outfit',{outfit_id:a.dataset.trackLook,source_page:'stylist_drawer'});});
+    $('#sty-results')?.addEventListener('click',e=>{const q=e.target.closest('[data-quick]');if(q){e.preventDefault();openDrawer(q.dataset.quick);return;}});
+    $('#sty-drawer-shell')?.addEventListener('click',e=>{if(e.target.matches('[data-close-drawer]'))closeDrawer();});
     document.addEventListener('keydown',e=>{if(e.key==='Escape' && !$('#sty-drawer-shell')?.hidden) closeDrawer();});
     if(dna) renderDNA(); else nextPair();
     renderResults(false);
-    track('view_style_discovery',{source_page:'app_phoi_do'});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

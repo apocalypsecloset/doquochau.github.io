@@ -268,8 +268,8 @@ body{font-family:"Space Mono","Courier New",monospace}
       const user=await new Promise(resolve=>{const stop=onAuthStateChanged(auth,u=>{stop();resolve(u)})});
       if(!user){sessionStorage.setItem('ac_return_after_login',location.href);location.href='../login.html';return;}
       const db=getFirestore(app),ref=doc(db,'users',user.uid,'closet','look-01'),snap=await getDoc(ref);
-      if(snap.exists()){await deleteDoc(ref);save.innerHTML='♡ SAVE';save.classList.remove('saved');if(window.acTrack)window.acTrack('remove_saved_outfit',{outfit_id:'look-01',source_page:'outfit_detail'});}
-      else{await setDoc(ref,{id:'look-01',slug:'look-01-egirl',url:location.pathname,title:'OUTFIT DETAILS #01 – Baddie Streetwear',image:'/images/badgirl-outfits/badgirl-e-girl-look-01-full-outfit.webp',category:'Baddie Streetwear',savedAt:Date.now()});save.innerHTML='♥ SAVED';save.classList.add('saved');if(window.acTrack)window.acTrack('save_saved_outfit',{outfit_id:'look-01',source_page:'outfit_detail'});}
+      if(snap.exists()){await deleteDoc(ref);save.innerHTML='♡ SAVE';save.classList.remove('saved');}
+      else{await setDoc(ref,{id:'look-01',slug:'look-01-egirl',url:location.pathname,title:'OUTFIT DETAILS #01 – Baddie Streetwear',image:'/images/badgirl-outfits/badgirl-e-girl-look-01-full-outfit.webp',category:'Baddie Streetwear',savedAt:Date.now()});save.innerHTML='♥ SAVED';save.classList.add('saved');}
     }catch(err){console.error(err);save.innerHTML='♡ SAVE';alert('Chưa lưu được outfit. Vui lòng kiểm tra mạng rồi thử lại.');}
     finally{busy=false;save.disabled=false;}
   });

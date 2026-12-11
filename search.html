@@ -460,11 +460,9 @@
         .slice(0, 48);
 
       titleEl.textContent = 'Kết quả cho: ' + q;
-      if(typeof window.gtag==='function') window.gtag('event','site_search',{search_term:q});
       countEl.textContent = results.length + ' results';
 
       if (!results.length) {
-        if(typeof window.gtag==='function') window.gtag('event','search_no_result',{search_term:q});
         resultsEl.innerHTML = '<div class="empty">Không tìm thấy kết quả phù hợp.<br>Thử: y2k, dark y2k, quần ống rộng, crop top, egirl, goth, punk hoặc look 31.</div>';
         return;
       }
