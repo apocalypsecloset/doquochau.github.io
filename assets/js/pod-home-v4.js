@@ -12,41 +12,41 @@ const STORAGE_KEY = 'ac_fourthwall_cart_id';
 const STUDIO_PACK = {
   'cathedral-gothic-arch-t-shirt': {
     Black: ['/assets/home-drop001/thorn-heart-black.webp', '/assets/home-drop001/thorn-heart-black-womens-fit.webp', true, true],
-    White: ['/assets/studio-pack/web/cathedral-gothic-arch-t-shirt/flatlay-white.webp', '/assets/home-drop001/thorn-heart-white-fit.webp', true, true]
+    White: ['/assets/home-drop001/thorn-heart-white-concrete.webp', '/assets/home-drop001/thorn-heart-white-fit.webp', true, true]
   },
   'midnight-moth-heavyweight-gothic-graphic-tee': {
     Black: ['/assets/home-drop001/midnight-moth-black.webp', '/assets/home-drop001/midnight-moth-black-fit.webp', true, true],
-    White: ['/assets/studio-pack/web/midnight-moth-heavyweight-gothic-graphic-tee/flatlay-white.webp', '/assets/home-drop001/midnight-moth-white-fit.webp', true, true],
+    White: ['/assets/home-drop001/midnight-moth-white-concrete.webp', '/assets/home-drop001/midnight-moth-white-fit.webp', true, true],
     'True Navy': [null, '/assets/home-drop001/midnight-moth-navy-fit.webp', false, true]
   },
   'cathedral-gothic-arch-t-shirt-2': {
     Black: ['/assets/home-drop001/cathedral-black.webp', '/assets/home-drop001/cathedral-black-fit.webp', true, true],
-    White: ['/assets/studio-pack/web/cathedral-gothic-arch-t-shirt-2/flatlay-white.webp', '/assets/home-drop001/cathedral-white-fit.webp', true, true]
+    White: ['/assets/home-drop001/cathedral-white-concrete.webp', '/assets/home-drop001/cathedral-white-fit.webp', true, true]
   },
   'all-seeing-eye-thorn-medallion-tee': {
     Black: ['/assets/home-drop001/all-seeing-eye-black.webp', '/assets/home-drop001/all-seeing-eye-black-womens-fit.webp', true, true],
-    White: ['/assets/studio-pack/web/all-seeing-eye-thorn-medallion-tee/flatlay-white.webp', '/assets/home-drop001/all-seeing-eye-white-fit.webp', true, true],
+    White: ['/assets/home-drop001/all-seeing-eye-white-concrete.webp', '/assets/home-drop001/all-seeing-eye-white-fit.webp', true, true],
     'Graphite': [null, '/assets/home-drop001/all-seeing-eye-graphite-fit.webp', false, true]
   },
   'crowned-skull-thorns-roses-t-shirt': {
     Black: ['/assets/home-drop001/crowned-skull-black.webp', '/assets/home-drop001/crowned-skull-black-womens-fit.webp', true, true],
-    White: ['/assets/studio-pack/web/crowned-skull-thorns-roses-t-shirt/flatlay-white.webp', '/assets/home-drop001/crowned-skull-white-fit.webp', true, true]
+    White: ['/assets/home-drop001/crowned-skull-white-concrete.webp', '/assets/home-drop001/crowned-skull-white-fit.webp', true, true]
   },
   'serpent-blade-coiled-sword-tee': {
     Black: ['/assets/home-drop001/serpent-blade-black.webp', '/assets/home-drop001/serpent-blade-black-fit.webp', true, true],
-    White: ['/assets/studio-pack/web/serpent-blade-coiled-sword-tee/flatlay-white.webp', '/assets/home-drop001/serpent-blade-white-fit.webp', true, true]
+    White: ['/assets/home-drop001/serpent-blade-white-concrete.webp', '/assets/home-drop001/serpent-blade-white-fit.webp', true, true]
   },
   'ruins-gate-monochrome-print-tee': {
     Black: ['/assets/home-drop001/ruins-gate-black.webp', '/assets/home-drop001/ruins-gate-black-fit.webp', true, true],
-    White: ['/assets/studio-pack/web/ruins-gate-monochrome-print-tee/flatlay-white.webp', '/assets/home-drop001/ruins-gate-white-fit.webp', true, true]
+    White: ['/assets/home-drop001/ruins-gate-white-concrete.webp', '/assets/home-drop001/ruins-gate-white-fit.webp', true, true]
   },
   'hourglass-ruined-tower-graphic-tee': {
     Black: ['/assets/home-drop001/hourglass-black.webp', '/assets/home-drop001/hourglass-black-womens-fit.webp', true, true],
-    White: ['/assets/studio-pack/web/hourglass-ruined-tower-graphic-tee/flatlay-white.webp', '/assets/home-drop001/hourglass-white-fit.webp', true, true]
+    White: ['/assets/home-drop001/hourglass-white-concrete.webp', '/assets/home-drop001/hourglass-white-fit.webp', true, true]
   },
   'silence-is-the-loudest-warning-gothic-angel-graphic-tee-2': {
     Black: ['/assets/home-drop001/silent-warning-black.webp', '/assets/home-drop001/silent-warning-black-fit.webp', true, true],
-    White: ['/assets/home-drop001/silent-warning-white.webp', '/assets/home-drop001/silent-warning-white-womens-fit.webp', true, true]
+    White: ['/assets/home-drop001/silent-warning-white-concrete.webp', '/assets/home-drop001/silent-warning-white-womens-fit.webp', true, true]
   }
 };
 
