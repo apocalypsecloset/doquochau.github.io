@@ -366,8 +366,8 @@ img{display:block;max-width:100%}
 .v4-card-media.is-fit-view img.v4-img-main{opacity:0;transform:scale(1.02)}
 .v4-card-media.is-fit-view img.v4-img-alt{opacity:1;transform:scale(1)}
 @media(hover:hover){
-  .v4-card-media:hover img.v4-img-main{opacity:0;transform:scale(1.02)}
-  .v4-card-media:hover img.v4-img-alt{opacity:1;transform:scale(1)}
+  .v4-card-media.has-fit:hover img.v4-img-main{opacity:0;transform:scale(1.02)}
+  .v4-card-media.has-fit:hover img.v4-img-alt{opacity:1;transform:scale(1)}
 }
 
 .v4-fit-toggle{

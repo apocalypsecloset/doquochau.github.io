@@ -11,7 +11,7 @@ const STORAGE_KEY = 'ac_fourthwall_cart_id';
 
 const STUDIO_PACK = {
   'cathedral-gothic-arch-t-shirt': {
-    Black: ['/assets/home-drop001/thorn-heart-black.webp', '/assets/studio-pack/web/cathedral-gothic-arch-t-shirt/editorial.webp', true, true],
+    Black: ['/assets/home-drop001/thorn-heart-black.webp', '/assets/home-drop001/thorn-heart-black-womens-fit.webp', true, true],
     White: ['/assets/studio-pack/web/cathedral-gothic-arch-t-shirt/flatlay-white.webp', null, true, false]
   },
   'midnight-moth-heavyweight-gothic-graphic-tee': {
@@ -24,12 +24,12 @@ const STUDIO_PACK = {
     White: ['/assets/studio-pack/web/cathedral-gothic-arch-t-shirt-2/flatlay-white.webp', '/assets/home-drop001/cathedral-white-fit.webp', true, true]
   },
   'all-seeing-eye-thorn-medallion-tee': {
-    Black: ['/assets/home-drop001/all-seeing-eye-black.webp', '/assets/studio-pack/web/all-seeing-eye-thorn-medallion-tee/editorial.webp', true, true],
+    Black: ['/assets/home-drop001/all-seeing-eye-black.webp', '/assets/home-drop001/all-seeing-eye-black-womens-fit.webp', true, true],
     White: ['/assets/studio-pack/web/all-seeing-eye-thorn-medallion-tee/flatlay-white.webp', null, true, false],
     'Graphite': [null, '/assets/home-drop001/all-seeing-eye-graphite-fit.webp', false, true]
   },
   'crowned-skull-thorns-roses-t-shirt': {
-    Black: ['/assets/home-drop001/crowned-skull-black.webp', '/assets/studio-pack/web/crowned-skull-thorns-roses-t-shirt/editorial.webp', true, true],
+    Black: ['/assets/home-drop001/crowned-skull-black.webp', '/assets/home-drop001/crowned-skull-black-womens-fit.webp', true, true],
     White: ['/assets/studio-pack/web/crowned-skull-thorns-roses-t-shirt/flatlay-white.webp', null, true, false]
   },
   'serpent-blade-coiled-sword-tee': {
@@ -41,7 +41,7 @@ const STUDIO_PACK = {
     White: ['/assets/studio-pack/web/ruins-gate-monochrome-print-tee/flatlay-white.webp', null, true, false]
   },
   'hourglass-ruined-tower-graphic-tee': {
-    Black: ['/assets/home-drop001/hourglass-black.webp', '/assets/studio-pack/web/hourglass-ruined-tower-graphic-tee/editorial.webp', true, true],
+    Black: ['/assets/home-drop001/hourglass-black.webp', '/assets/home-drop001/hourglass-black-womens-fit.webp', true, true],
     White: ['/assets/studio-pack/web/hourglass-ruined-tower-graphic-tee/flatlay-white.webp', null, true, false]
   },
   'silence-is-the-loudest-warning-gothic-angel-graphic-tee-2': {
@@ -144,20 +144,11 @@ function resolveColorImages(slug, color){
   const studio = STUDIO_PACK[slug] && STUDIO_PACK[slug][color];
   const fwMap = livePhotosBySlug.get(slug) || {};
   const fw = fwMap[color] || [];
-  if (studio) {
-    return {
-      main: studio[0] || fw[0] || '',
-      alt: studio[1] || fw[1] || fw[0] || studio[0],
-      mainCover: Boolean(studio[0] && studio[2]),
-      altCover: Boolean(studio[1] && studio[3]),
-      onModel: Boolean(studio[1])
-    };
-  }
   return {
-    main: fw[0] || '',
-    alt: fw[1] || fw[0] || '',
-    mainCover: false,
-    altCover: false
+    main: studio?.[0] || fw[0] || '',
+    alt: studio?.[1] || '',
+    mainCover: Boolean(studio?.[0] && studio[2]),
+    altCover: Boolean(studio?.[1] && studio[3])
   };
 }
 
@@ -178,12 +169,17 @@ function applyCardColor(card, color){
   }
   if (altImg && imgs.alt) {
     altImg.src = imgs.alt;
-    altImg.alt = titleText + ' — ' + color + (imgs.onModel ? ' on a model' : ' alternate view');
+    altImg.alt = titleText + ' — ' + color + ' on a model';
     altImg.classList.toggle('is-cover', imgs.altCover);
+  } else if (altImg) {
+    altImg.removeAttribute('src');
+    altImg.alt = '';
   }
+  if (altImg) altImg.hidden = !imgs.alt;
+  media.classList.toggle('has-fit', Boolean(imgs.alt));
   media.classList.remove('is-fit-view');
   if (fitButton) {
-    fitButton.hidden = !imgs.onModel;
+    fitButton.hidden = !imgs.alt;
     fitButton.setAttribute('aria-pressed', 'false');
   }
   if (label) label.textContent = color;
@@ -280,7 +276,9 @@ function registerProduct(p){
       if (v.sku) variantPhotos.set(v.sku, thumb);
     }
   });
-  livePhotosBySlug.set(p.slug, byColor);
+  const knownColors = livePhotosBySlug.get(p.slug) || {};
+  const currentColors = Object.fromEntries(Object.entries(byColor).filter(([, photos]) => photos.length));
+  livePhotosBySlug.set(p.slug, {...knownColors, ...currentColors});
 }
 
 async function syncCatalog(){
