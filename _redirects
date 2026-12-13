@@ -1,8 +1,8 @@
 # Legacy product slug redirects (301 permanent). The homepage is served at /.
 /products/silent-chaos-gothic-angel-graphic-tee-apocalypse-closet /products/silence-is-the-loudest-warning-gothic-angel-graphic-tee-2/ 301
 /products/silent-chaos-gothic-angel-graphic-tee-apocalypse-closet/ /products/silence-is-the-loudest-warning-gothic-angel-graphic-tee-2/ 301
-/products/thorn-heart-gothic-graphic-tee-apocalypse-closet /products/cathedral-gothic-arch-t-shirt/ 301
-/products/thorn-heart-gothic-graphic-tee-apocalypse-closet/ /products/cathedral-gothic-arch-t-shirt/ 301
+/products/thorn-heart-gothic-graphic-tee-apocalypse-closet /products/thorn-heart-altar-graphic-tee/ 301
+/products/thorn-heart-gothic-graphic-tee-apocalypse-closet/ /products/thorn-heart-altar-graphic-tee/ 301
 
 # Journal and style aliases. Query-based /style.html rules live in cloudflare/site-delivery.js.
 /en/blog/ao-mangto-nu.html /en/blog/womens-overcoats.html 301
@@ -48,3 +48,5 @@
 /dark-feminine.html /style/dark-feminine.html 301
 /cach-phoi-do-den-khong-nham-chan.html /blog/cach-phoi-do-den-khong-nham-chan.html 301
 /egirl.html /style/egirl.html 301
+/products/cathedral-gothic-arch-t-shirt /products/thorn-heart-altar-graphic-tee/ 301
+/products/cathedral-gothic-arch-t-shirt/ /products/thorn-heart-altar-graphic-tee/ 301

@@ -34,7 +34,7 @@ function studioLookbook(slug, color, fwUrls){
   const base = '/assets/studio-pack/web/' + slug + '/';
   return [base + 'editorial.webp', base + 'flatlay-black.webp', base + 'macro.webp', base + 'flatlay-white.webp', ...(cleanFw[0] ? [cleanFw[0]] : [])];
 }
-const productPath = slug => '/products/'+encodeURIComponent(slug)+'/';
+const productPath = slug => '/products/'+encodeURIComponent((slug === 'cathedral-gothic-arch-t-shirt' ? 'thorn-heart-altar-graphic-tee' : slug))+'/';
 const grid = document.querySelector('#ac-product-grid');
 const status = document.querySelector('#ac-catalog-status');
 const heroVisual = document.querySelector('#ac-store-hero-visual');

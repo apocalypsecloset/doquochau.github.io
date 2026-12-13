@@ -305,7 +305,7 @@ async function syncCatalog(){
           '@type': 'ListItem',
           position: index + 1,
           name: p.name,
-          url: 'https://apocalypsecloset.com/products/' + encodeURIComponent(p.slug) + '/'
+          url: 'https://apocalypsecloset.com/products/' + encodeURIComponent((p.slug === 'cathedral-gothic-arch-t-shirt' ? 'thorn-heart-altar-graphic-tee' : p.slug)) + '/'
         }))
       });
     }

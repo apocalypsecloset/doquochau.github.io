@@ -6,6 +6,8 @@ const STYLE_CATEGORIES = {
 };
 
 const LEGACY_REDIRECTS = {
+  '/products/cathedral-gothic-arch-t-shirt/': '/products/thorn-heart-altar-graphic-tee/',
+  '/products/cathedral-gothic-arch-t-shirt': '/products/thorn-heart-altar-graphic-tee/',
   '/en/blog/ao-mangto-nu.html': '/en/blog/womens-overcoats.html',
   '/en/blog/cach-buoc-day-giay-the-thao.html': '/en/blog/how-to-lace-and-tie-sneakers.html',
   '/en/blog/giay-cong-so-nu.html': '/en/blog/womens-office-shoe-guide.html',
@@ -52,8 +54,8 @@ const LEGACY_REDIRECTS = {
   '/index.html': '/',
   '/products/silent-chaos-gothic-angel-graphic-tee-apocalypse-closet': '/products/silence-is-the-loudest-warning-gothic-angel-graphic-tee-2/',
   '/products/silent-chaos-gothic-angel-graphic-tee-apocalypse-closet/': '/products/silence-is-the-loudest-warning-gothic-angel-graphic-tee-2/',
-  '/products/thorn-heart-gothic-graphic-tee-apocalypse-closet': '/products/cathedral-gothic-arch-t-shirt/',
-  '/products/thorn-heart-gothic-graphic-tee-apocalypse-closet/': '/products/cathedral-gothic-arch-t-shirt/',
+  '/products/thorn-heart-gothic-graphic-tee-apocalypse-closet': '/products/thorn-heart-altar-graphic-tee/',
+  '/products/thorn-heart-gothic-graphic-tee-apocalypse-closet/': '/products/thorn-heart-altar-graphic-tee/',
 };
 
 export default {

@@ -1,4 +1,5 @@
 /* Build all static product pages, legacy redirects, catalog snapshot, and product sitemap. */
+const publicSlug = slug => (slug === 'cathedral-gothic-arch-t-shirt' ? 'thorn-heart-altar-graphic-tee' : slug);
 const fs = require('node:fs');
 const path = require('node:path');
 const model = require('../../assets/js/pod-shop-model.js');
@@ -54,7 +55,7 @@ function lowestPriceLabel(product) {
 
 function renderProductPage(product, meta, allProducts, allMeta) {
   const slug = product.slug;
-  const url = `https://apocalypsecloset.com/products/${slug}/`;
+  const url = `https://apocalypsecloset.com/products/${publicSlug(slug)}/`;
   const img = primaryPhoto(product);
   const priceLabel = lowestPriceLabel(product);
   const colorsList = model.colors(product).join(' · ') || 'Black · True Navy · Graphite · White';
@@ -116,7 +117,7 @@ function renderProductPage(product, meta, allProducts, allMeta) {
       const rm = allMeta[rSlug];
       if (!rp || !rm) return '';
       const rImg = primaryPhoto(rp);
-      return `<article class="ac-guide-card"><a href="/products/${encodeURIComponent(rSlug)}/" style="text-decoration:none;display:flex;flex-direction:column;height:100%"><img src="${esc(rImg)}" alt="${esc(rm.displayName)} — Black" width="480" height="600" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/5;object-fit:contain;background:radial-gradient(circle,#9f978f,#5e5650 65%,#2b2623);padding:8px;margin-bottom:14px"><span>DROP 001 / ORIGINAL</span><h3 style="font-size:24px;margin:8px 0 8px">${esc(rm.displayName)}</h3><p style="margin-bottom:14px">${esc(rm.shortSummary)}</p><b>VIEW TEE ↗</b></a></article>`;
+      return `<article class="ac-guide-card"><a href="/products/${encodeURIComponent(publicSlug(rSlug))}/" style="text-decoration:none;display:flex;flex-direction:column;height:100%"><img src="${esc(rImg)}" alt="${esc(rm.displayName)} — Black" width="480" height="600" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/5;object-fit:contain;background:radial-gradient(circle,#9f978f,#5e5650 65%,#2b2623);padding:8px;margin-bottom:14px"><span>DROP 001 / ORIGINAL</span><h3 style="font-size:24px;margin:8px 0 8px">${esc(rm.displayName)}</h3><p style="margin-bottom:14px">${esc(rm.shortSummary)}</p><b>VIEW TEE ↗</b></a></article>`;
     })
     .filter(Boolean)
     .join('\n');
@@ -264,7 +265,7 @@ ${relatedHtml}
 </div>
 <div><span class="en-shell-title">SHOP</span><ul class="en-shell-footer-links">
 <li><a href="/#shop">All graphic tees</a></li>
-<li><a href="/products/cathedral-gothic-arch-t-shirt/">Thorn Heart tee</a></li>
+<li><a href="/products/thorn-heart-altar-graphic-tee/">Thorn Heart tee</a></li>
 <li><a href="/products/midnight-moth-heavyweight-gothic-graphic-tee/">Midnight Moth tee</a></li>
 <li><a href="/products/cathedral-gothic-arch-t-shirt-2/">Cathedral tee</a></li>
 </ul></div>
@@ -351,7 +352,7 @@ function main() {
   for (const p of snapshot.products) {
     const meta = metaConfig.products[p.slug];
     if (!meta) throw new Error('Missing products-meta.json entry for ' + p.slug);
-    const dir = path.join(root, 'products', p.slug);
+    const dir = path.join(root, 'products', publicSlug(p.slug));
     fs.mkdirSync(dir, { recursive: true });
     const html = renderProductPage(p, meta, snapshot.products, metaConfig.products);
     fs.writeFileSync(path.join(dir, 'index.html'), html);
@@ -364,13 +365,13 @@ function main() {
     if (!targetMeta) continue;
     const dir = path.join(root, 'products', oldSlug);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'index.html'), renderLegacyRedirect(oldSlug, newSlug, targetMeta.displayName));
+    fs.writeFileSync(path.join(dir, 'index.html'), renderLegacyRedirect(oldSlug, publicSlug(newSlug), targetMeta.displayName));
     console.log('Wrote legacy redirect products/' + oldSlug + '/index.html -> ' + newSlug);
   }
 
   // Update sitemap-products.xml
   const sitemapXml = `<?xml version='1.0' encoding='utf-8'?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    snapshot.products.map(p => `  <url>\n    <loc>https://apocalypsecloset.com/products/${p.slug}/</loc>\n    <lastmod>${TODAY}</lastmod>\n  </url>`).join('\n') +
+    snapshot.products.map(p => `  <url>\n    <loc>https://apocalypsecloset.com/products/${publicSlug(p.slug)}/</loc>\n    <lastmod>${TODAY}</lastmod>\n  </url>`).join('\n') +
     `\n</urlset>\n`;
   fs.writeFileSync(path.join(root, 'sitemap-products.xml'), sitemapXml);
   console.log('Updated sitemap-products.xml with', snapshot.products.length, 'URLs');

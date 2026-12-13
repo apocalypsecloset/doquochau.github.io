@@ -1,4 +1,5 @@
 /* Sync index.html static hero, 9-product fallback grid, proof views, ItemList JSON-LD, and copy from catalog.snapshot.json + products-meta.json. */
+const publicSlug = slug => (slug === 'cathedral-gothic-arch-t-shirt' ? 'thorn-heart-altar-graphic-tee' : slug);
 const fs = require('node:fs');
 const path = require('node:path');
 const model = require('../../assets/js/pod-shop-model.js');
@@ -41,7 +42,7 @@ const itemList = {
     '@type': 'ListItem',
     position: i + 1,
     name: p.name,
-    url: `https://apocalypsecloset.com/products/${p.slug}/`
+    url: `https://apocalypsecloset.com/products/${publicSlug(p.slug)}/`
   }))
 };
 html = html.replace(
@@ -71,7 +72,7 @@ const heroHtml = `<section class="ac-store-hero ac-store-hero--shop" id="feature
 <p id="ac-hero-buy-status" class="ac-hero-buy-status" role="status" aria-live="polite">Loading current sizes and availability…</p>
 </div>
 <div class="ac-hero-shop-links">
-<a id="ac-hero-direct" class="ac-btn" href="/products/${encodeURIComponent(featured.slug)}/" rel="noopener noreferrer">BUY NOW ↗</a>
+<a id="ac-hero-direct" class="ac-btn" href="/products/${encodeURIComponent(publicSlug(featured.slug))}/" rel="noopener noreferrer">BUY NOW ↗</a>
 <a href="#lookbook" hidden>SEE ALL PRODUCT PHOTOS ↘</a>
 </div>
 <p class="ac-feature-trust">100% ring-spun cotton · 6.1 oz Comfort Colors · Relaxed fit<br><a href="#shop">Browse all 9 original designs ↓</a></p>
@@ -85,7 +86,7 @@ html = html.replace(/<section class="ac-store-hero ac-store-hero--shop" id="feat
 const cardsHtml = products.map(p => {
   const m = metaMap[p.slug];
   const img = blackImg(p);
-  return `<article class="ac-product-card ac-static-product"><a class="ac-product-image" href="/products/${encodeURIComponent(p.slug)}/"><img src="${esc(img)}" alt="${esc(m.displayName)} — Black" width="1536" height="2048" loading="lazy" decoding="async"></a><div class="ac-product-body"><p class="ac-product-type">APOCALYPSE CLOSET / ORIGINAL</p><h3 class="ac-product-title"><a href="/products/${encodeURIComponent(p.slug)}/">${esc(m.displayName)}</a></h3><strong class="ac-product-price">FROM $29.99 USD</strong><p>${esc(m.shortSummary)}</p><p>Black / True Navy / Graphite / White · S–4XL ($29.99–$35.99 USD).</p><a class="ac-btn" href="/products/${encodeURIComponent(p.slug)}/">VIEW PRODUCT ↗</a></div></article>`;
+  return `<article class="ac-product-card ac-static-product"><a class="ac-product-image" href="/products/${encodeURIComponent(publicSlug(p.slug))}/"><img src="${esc(img)}" alt="${esc(m.displayName)} — Black" width="1536" height="2048" loading="lazy" decoding="async"></a><div class="ac-product-body"><p class="ac-product-type">APOCALYPSE CLOSET / ORIGINAL</p><h3 class="ac-product-title"><a href="/products/${encodeURIComponent(publicSlug(p.slug))}/">${esc(m.displayName)}</a></h3><strong class="ac-product-price">FROM $29.99 USD</strong><p>${esc(m.shortSummary)}</p><p>Black / True Navy / Graphite / White · S–4XL ($29.99–$35.99 USD).</p><a class="ac-btn" href="/products/${encodeURIComponent(publicSlug(p.slug))}/">VIEW PRODUCT ↗</a></div></article>`;
 }).join('\n');
 html = html.replace(
   /<div id="ac-product-grid" class="ac-product-grid[^"]*">[\s\S]*?<\/div>\s*\n<noscript>/,
@@ -101,8 +102,8 @@ const proofHtml = `<section class="ac-section ac-artwork-proof" id="artwork-proo
 <article class="ac-guide-card"><span>03 / YOUR EVERYDAY DARK</span><h3>Wear the artwork your way.</h3><p>Keep the graphic in view with an open overshirt, or pair it with worn textures and a silhouette you already love. You choose how far to take it.</p></article>
 </div>
 <div class="ac-proof-views">
-<figure><a href="/products/${encodeURIComponent(featured.slug)}/"><img src="${esc(fImg)}" alt="${esc(fMeta.displayName)} on a black tee" width="1536" height="2048" loading="lazy" decoding="async"></a><figcaption>Thorn Heart / Stone heart, thorny vines &amp; crypt altar</figcaption></figure>
-<figure><a href="/products/${encodeURIComponent(moth.slug)}/"><img src="${esc(mImg)}" alt="${esc(mMeta.displayName)} on a black tee" width="1536" height="2048" loading="lazy" decoding="async"></a><figcaption>Midnight Moth / Night moth, cracked tombstone &amp; candle</figcaption></figure>
+<figure><a href="/products/${encodeURIComponent(publicSlug(featured.slug))}/"><img src="${esc(fImg)}" alt="${esc(fMeta.displayName)} on a black tee" width="1536" height="2048" loading="lazy" decoding="async"></a><figcaption>Thorn Heart / Stone heart, thorny vines &amp; crypt altar</figcaption></figure>
+<figure><a href="/products/${encodeURIComponent(publicSlug(moth.slug))}/"><img src="${esc(mImg)}" alt="${esc(mMeta.displayName)} on a black tee" width="1536" height="2048" loading="lazy" decoding="async"></a><figcaption>Midnight Moth / Night moth, cracked tombstone &amp; candle</figcaption></figure>
 <div class="ac-proof-caption"><p class="ac-overline">// FROM THE OFFICIAL DROP</p><p>Product views and garment specifications come directly from our active storefront listings. Every design is printed to order with color-matched light and dark ink versions.</p><a href="#shop">BROWSE ALL 9 DESIGNS ↗</a></div>
 </div></div></section>`;
 html = html.replace(/<section class="ac-section ac-artwork-proof" id="artwork-proof"[\s\S]*?<\/section>/, proofHtml);
@@ -141,11 +142,11 @@ html = html.replace(
 // 9. Final CTA & Footer shop links
 html = html.replace(
   'id="ac-final-buy" class="ac-btn" href="/products/silent-chaos-gothic-angel-graphic-tee-apocalypse-closet/" rel="noopener noreferrer"',
-  `id="ac-final-buy" class="ac-btn" href="/products/${encodeURIComponent(featured.slug)}/"`
+  `id="ac-final-buy" class="ac-btn" href="/products/${encodeURIComponent(publicSlug(featured.slug))}/"`
 );
 html = html.replace(
   `<li><a href="#shop">All products</a></li>\r?\n<li><a href="/#shop">Shop</a></li>\r?\n<li><a href="/products/silent-chaos-gothic-angel-graphic-tee-apocalypse-closet/" rel="noopener noreferrer">Silent Chaos tee</a></li>`,
-  `<li><a href="#shop">All 9 graphic tees</a></li>\n<li><a href="/products/cathedral-gothic-arch-t-shirt/">Thorn Heart tee</a></li>\n<li><a href="/products/midnight-moth-heavyweight-gothic-graphic-tee/">Midnight Moth tee</a></li>\n<li><a href="/products/cathedral-gothic-arch-t-shirt-2/">Cathedral tee</a></li>`
+  `<li><a href="#shop">All 9 graphic tees</a></li>\n<li><a href="/products/thorn-heart-altar-graphic-tee/">Thorn Heart tee</a></li>\n<li><a href="/products/midnight-moth-heavyweight-gothic-graphic-tee/">Midnight Moth tee</a></li>\n<li><a href="/products/cathedral-gothic-arch-t-shirt-2/">Cathedral tee</a></li>`
 );
 
 // 10. Cache-bust JS version

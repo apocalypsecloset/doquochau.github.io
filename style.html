@@ -1,0 +1,10 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Apocalypse Closet</title></head><body>
+<script>
+const routes={"dark-feminine": "/style/dark-feminine.html", "baddie": "/style/baddie-streetwear.html", "e-girl": "/style/egirl.html"};
+const params=new URLSearchParams(location.search);
+const keys=params.getAll("cat");
+if(keys.length===1 && Object.hasOwn(routes,keys[0])){
+ params.delete("cat");
+ location.replace(routes[keys[0]]+(params.toString() ? "?"+params : "")+location.hash);
+}
+</script><a href="/phoi-do-nu-ca-tinh.html">Phối đồ nữ cá tính</a></body></html>
