@@ -1,0 +1,26 @@
+name: IndexNow changed pages
+on:
+  push:
+    branches: [master]
+permissions:
+  contents: read
+  pages: read
+concurrency:
+  group: indexnow-master
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: github.repository == 'apocalypsecloset/doquochau.github.io' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+      - name: Check content changes and wait for successful Pages build
+        env:
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/indexnow.py "$BEFORE" "$GITHUB_SHA" --notify
