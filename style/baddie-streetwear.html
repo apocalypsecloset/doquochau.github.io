@@ -77,7 +77,7 @@
     }
     .hero-title {
       font-family: 'Oswald', sans-serif;
-      font-size: clamp(80px, 14vw, 160px);
+      font-size: clamp(32px, 11vw, 160px);
       line-height: 0.88; letter-spacing: 0.02em;
     }
     .hero-title span { color: var(--red); }
@@ -411,7 +411,19 @@
       if (raw) savedIds = new Set(JSON.parse(raw));
     } catch(e) {}
 
+    const deferredOutfits = 'IntersectionObserver' in window
+      ? new IntersectionObserver((entries, observer) => {
+          for (const {target, isIntersecting} of entries) {
+            if (!isIntersecting) continue;
+            target.src = target.dataset.outfitSrc;
+            target.removeAttribute('data-outfit-src');
+            observer.unobserve(target);
+          }
+        }, { rootMargin: '420px 0px' })
+      : null;
+
     function renderCards(ids) {
+      deferredOutfits?.disconnect();
       if (!grid) return;
       grid.innerHTML = '';
       if (!displayed.length) { grid.innerHTML = '<p class="ac-filter-empty">Không có outfit khớp tất cả bộ lọc. Hãy bỏ bớt một lựa chọn.</p>'; return; }
@@ -426,7 +438,7 @@
         const originalWidth = lookNumber >= 41 ? 1080 : 1086;
         const originalHeight = lookNumber >= 41 ? 1920 : 1448;
         const originalImageUrl = `${outfit.img}?v=20260805-style-original-v3`;
-        const imageMarkup = `<img src="${originalImageUrl}" width="${originalWidth}" height="${originalHeight}" alt="${outfit.tag} Baddie Streetwear outfit — Apocalypse Closet" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async" ${i === 0 ? 'fetchpriority="high"' : ''}>`;
+        const imageMarkup = `<img ${i < 4 || !deferredOutfits ? "src" : "data-outfit-src"}="${originalImageUrl}" width="${originalWidth}" height="${originalHeight}" alt="${outfit.tag} Baddie Streetwear outfit — Apocalypse Closet" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async" ${i === 0 ? 'fetchpriority="high"' : ''}>`;
         const isSaved = ids.has(outfit.id);
         card.innerHTML = `
           ${imageMarkup}
@@ -458,6 +470,8 @@
         });
 
         grid.appendChild(card);
+        const preview = card.querySelector('img[data-outfit-src]');
+        if (preview) deferredOutfits.observe(preview);
       });
     }
 
