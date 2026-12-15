@@ -563,11 +563,10 @@ img{display:block;max-width:100%}
   padding:18px 0;
   border-bottom:1px solid var(--line);
   display:grid;
-  grid-template-columns:46px minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr);
   gap:12px;
   align-items:start;
 }
-.v4-spec-num{font:700 11px/1.6 'Space Mono',monospace;color:var(--red-text);letter-spacing:.1em}
 .v4-spec-item h3{margin:0 0 4px;font:700 19px/1.2 'Oswald',sans-serif;letter-spacing:.03em;text-transform:uppercase}
 .v4-spec-item p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.58}
 .v4-craft-actions{display:flex;flex-wrap:wrap;gap:12px}

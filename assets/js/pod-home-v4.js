@@ -140,8 +140,52 @@ async function api(path, options){
   }
 }
 
+// Fabric outlines in the studio photos' 800 x 1000 coordinate system.
+const outlines = {
+  flat: 'M27 365L158 253Q200 218 335 175Q400 196 463 175Q590 214 646 256L770 365 668 490 632 478 638 842 151 842 158 478 124 490Z',
+  tag: 'M12 358L146 178Q165 142 311 86Q400 129 487 86Q615 126 641 156L782 350 661 458 650 450 666 915 120 915 133 455 118 463Z',
+  male: 'M145 512L200 341Q215 301 250 282L341 242Q395 307 453 242L550 283Q580 296 599 340L650 511 548 545 558 784 234 785 247 547Z',
+  'thorn-heart': 'M163 510L210 355Q221 308 273 289L356 266Q410 325 461 257L551 295 656 465 607 514 554 468 548 646 515 753 543 799 229 805 260 539Z',
+  'all-seeing-eye': 'M139 492L206 327Q224 274 349 258Q409 303 462 257Q557 251 587 304L646 474 526 519 557 696 559 811 187 790 221 627 252 515Z',
+  hourglass: 'M155 509L214 330Q229 284 342 261Q399 323 451 268L551 303 624 510 535 540 562 826 226 823 260 540Z',
+  'crowned-skull': 'M144 505L205 328Q212 295 330 252Q408 307 442 253L537 289 628 494 528 524 555 790 203 795 248 527Z',
+  'silent-warning': 'M68 508L132 262Q150 212 298 162Q384 229 491 145L632 184 737 459 595 505 602 744 486 898 388 937 163 934 205 550Z'
+};
+
+function studioFilter(color, shape){
+  const navy = color === 'True Navy';
+  const id = 'studio-' + (navy ? 'navy-' : 'grey-') + shape;
+  if (!document.getElementById(id)) {
+    const mask = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="none"><path fill="white" d="' + outlines[shape] + '"/></svg>';
+    // Map only shadows and midtones, returning to the original print above 96/255.
+    const ramps = navy ? [[0,12,27,45,64,80],[4,25,44,59,71,82],[10,43,69,81,86,89]]
+                       : [[0,35,66,75,82,89],[0,33,62,71,79,87],[0,34,63,72,80,88]];
+    const curves = ramps.map((r,i) => {
+      const values = Array.from({length:17}, (_,n) => n < r.length ? r[n]/255 : n/16);
+      return '<feFunc' + 'RGB'[i] + ' type="table" tableValues="' + values.join(' ') + '"/>';
+    }).join('');
+    document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+      <filter id="${id}" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+        <feComponentTransfer in="SourceGraphic" result="tone">${curves}</feComponentTransfer>
+        <feImage href="data:image/svg+xml,${encodeURIComponent(mask)}" width="100%" height="100%" preserveAspectRatio="none" result="mask"/>
+        <feComposite in="tone" in2="mask" operator="in" result="fabric"/>
+        <feComposite in="fabric" in2="SourceGraphic" operator="over"/>
+      </filter></defs></svg>`);
+  }
+  return 'url(#' + id + ')';
+}
+
 function resolveColorImages(slug, color){
   const studio = STUDIO_PACK[slug] && STUDIO_PACK[slug][color];
+  const base = STUDIO_PACK[slug]?.Black;
+  if (base && (color === 'True Navy' || color === 'Graphite')) {
+    const name = base[0].split('/').pop().replace('-black.webp', '');
+    return {
+      main: base[0], alt: studio?.[1] || base[1], mainCover: true, altCover: true,
+      mainFilter: studioFilter(color, name === 'silent-warning' ? 'tag' : 'flat'),
+      altFilter: studio?.[1] ? '' : studioFilter(color, outlines[name] ? name : 'male')
+    };
+  }
   const fwMap = livePhotosBySlug.get(slug) || {};
   const fw = fwMap[color] || [];
   return {
@@ -163,11 +207,13 @@ function applyCardColor(card, color){
   const label = card.querySelector('.v4-swatch-name');
   const titleText = card.querySelector('.v4-card-title')?.textContent?.trim() || 'Graphic Tee';
   if (mainImg && imgs.main) {
+    mainImg.style.filter = imgs.mainFilter || '';
     mainImg.src = imgs.main;
     mainImg.alt = titleText + ' — ' + color;
     mainImg.classList.toggle('is-cover', imgs.mainCover);
   }
   if (altImg && imgs.alt) {
+    altImg.style.filter = imgs.altFilter || '';
     altImg.src = imgs.alt;
     altImg.alt = titleText + ' — ' + color + ' on a model';
     altImg.classList.toggle('is-cover', imgs.altCover);
@@ -309,7 +355,7 @@ async function syncCatalog(){
         }))
       });
     }
-    say(catalogStatus, products.length + ' LIVE DESIGNS · USD');
+    say(catalogStatus, 'PRICES IN USD');
     const items = products.map(p => {
       const v = lowestVariant(p);
       return v ? model.ecommerceItem(v, 1, p.name) : null;
