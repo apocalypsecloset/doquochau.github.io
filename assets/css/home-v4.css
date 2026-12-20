@@ -53,18 +53,44 @@ img{display:block;max-width:100%}
 .skip-link{position:absolute;left:12px;top:-100px;background:#fff;color:#000;padding:10px 14px;z-index:1000;font-weight:700}
 .skip-link:focus{top:12px}
 
-/* Announcement bar */
+/* Announcement bar (continuous marquee) */
 .v4-ticker{
-  padding:9px 16px;
+  overflow:hidden;
+  padding:9px 0;
   background:#120f0f;
   border-bottom:1px solid var(--line);
-  text-align:center;
   font:700 10px/1.4 'Space Mono',monospace;
   letter-spacing:.16em;
   text-transform:uppercase;
   color:#cfc6be;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%);
 }
-.v4-ticker b{color:var(--red-text);margin:0 6px}
+.v4-ticker-track{
+  display:flex;
+  width:max-content;
+  will-change:transform;
+  animation:v4-ticker-scroll 30s linear infinite;
+}
+.v4-ticker:hover .v4-ticker-track,
+.v4-ticker:focus-within .v4-ticker-track{
+  animation-play-state:paused;
+}
+.v4-ticker-group{
+  display:flex;
+  flex-shrink:0;
+}
+.v4-ticker-item{
+  display:inline-flex;
+  align-items:center;
+  flex-shrink:0;
+  white-space:nowrap;
+}
+.v4-ticker b{color:var(--red-text);margin:0 12px}
+@keyframes v4-ticker-scroll{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
+}
 
 /* Header */
 .v4-header{
@@ -741,7 +767,8 @@ dialog.ac-cart-dialog::backdrop{background:rgba(0,0,0,.84);backdrop-filter:blur(
   .v4-hero-inner{padding-top:18px;padding-bottom:32px}
 }
 @media(max-width:580px){
-  .v4-ticker{font-size:8.5px;letter-spacing:.1em}
+  .v4-ticker{font-size:9px;letter-spacing:.12em}
+  .v4-ticker-track{animation-duration:24s}
   .v4-hero-cta .v4-btn{width:100%}
   .v4-lookbook-grid{grid-template-columns:1fr}
   .v4-footer-grid{grid-template-columns:1fr}
@@ -752,4 +779,9 @@ dialog.ac-cart-dialog::backdrop{background:rgba(0,0,0,.84);backdrop-filter:blur(
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
   html{scroll-behavior:auto}
+  .v4-ticker{padding:9px 16px;-webkit-mask-image:none;mask-image:none}
+  .v4-ticker-track{width:100%;justify-content:center}
+  .v4-ticker-group[aria-hidden="true"],
+  .v4-ticker-item[aria-hidden="true"]{display:none}
+  .v4-ticker-item{white-space:normal;text-align:center;flex-wrap:wrap;justify-content:center}
 }
