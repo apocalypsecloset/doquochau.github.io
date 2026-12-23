@@ -296,7 +296,7 @@ ${relatedHtml}
 </dialog>
 <script defer src="/assets/js/fourthwall-storefront-config.js?v=20261102a"></script>
 <script defer src="/assets/js/pod-shop-model.js?v=${JS_VERSION}"></script>
-<script defer src="/assets/js/pod-shop-home.js?v=${JS_VERSION}"></script>
+<script defer src="/assets/js/pod-shop-home.js?v=20261224gallery2"></script>
 <script>
 /* Keep preview traffic out of the production GA4 property. */
 if (location.hostname === 'apocalypsecloset.com' || location.hostname === 'www.apocalypsecloset.com') {

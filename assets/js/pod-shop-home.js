@@ -6,33 +6,32 @@ const model = window.ACShopModel;
 const CHECKOUT_BASE = 'https://shop.apocalypsecloset.com';
 const PRODUCT_SLUG = document.body.dataset.productSlug || '';
 const FEATURED_SLUG = PRODUCT_SLUG || 'cathedral-gothic-arch-t-shirt';
-const STUDIO_SLUGS = new Set([
-  'cathedral-gothic-arch-t-shirt',
-  'midnight-moth-heavyweight-gothic-graphic-tee',
-  'cathedral-gothic-arch-t-shirt-2',
-  'all-seeing-eye-thorn-medallion-tee',
-  'crowned-skull-thorns-roses-t-shirt',
-  'serpent-blade-coiled-sword-tee',
-  'ruins-gate-monochrome-print-tee',
-  'hourglass-ruined-tower-graphic-tee'
+const photoNames = new Map([
+  ['cathedral-gothic-arch-t-shirt', 'thorn-heart'],
+  ['midnight-moth-heavyweight-gothic-graphic-tee', 'midnight-moth'],
+  ['cathedral-gothic-arch-t-shirt-2', 'cathedral'],
+  ['all-seeing-eye-thorn-medallion-tee', 'all-seeing-eye'],
+  ['crowned-skull-thorns-roses-t-shirt', 'crowned-skull'],
+  ['serpent-blade-coiled-sword-tee', 'serpent-blade'],
+  ['ruins-gate-monochrome-print-tee', 'ruins-gate'],
+  ['hourglass-ruined-tower-graphic-tee', 'hourglass'],
+  ['silence-is-the-loudest-warning-gothic-angel-graphic-tee-2', 'silent-warning'],
 ]);
+const womensFit = new Set(['thorn-heart','all-seeing-eye','crowned-skull','hourglass']);
 function studioGallery(slug, color, fwUrls){
-  const cleanFw = fwUrls.length >= 6 ? fwUrls.filter((_, i) => i !== 1) : fwUrls;
-  if (!STUDIO_SLUGS.has(slug)) return cleanFw;
-  const base = '/assets/studio-pack/web/' + slug + '/';
-  if (color === 'Black') {
-    return [base + 'flatlay-black.webp', base + 'editorial.webp', base + 'macro.webp', ...cleanFw.slice(0, 2)];
+  const name = photoNames.get(slug);
+  const home = '/assets/home-drop001/' + name + '-';
+  if (name && color === 'Black') {
+    return [home+'black.webp', home+(womensFit.has(name) ? 'black-womens-fit.webp' : 'black-fit.webp')];
   }
-  if (color === 'White') {
-    return [base + 'flatlay-white.webp', ...cleanFw.slice(0, 3), base + 'macro.webp'];
+  if (name && color === 'White') {
+    return [home+'white-concrete.webp', home+'white-fit.webp'];
   }
-  return [...cleanFw.slice(0, 4), base + 'macro.webp'];
+  const photos = [...new Set(fwUrls.filter(Boolean))];
+  return photos.length >= 6 ? [photos[0], photos[2]] : photos.slice(0, 2);
 }
-function studioLookbook(slug, color, fwUrls){
-  const cleanFw = fwUrls.length >= 6 ? fwUrls.filter((_, i) => i !== 1) : fwUrls;
-  if (!STUDIO_SLUGS.has(slug)) return cleanFw;
-  const base = '/assets/studio-pack/web/' + slug + '/';
-  return [base + 'editorial.webp', base + 'flatlay-black.webp', base + 'macro.webp', base + 'flatlay-white.webp', ...(cleanFw[0] ? [cleanFw[0]] : [])];
+function isStudioPhoto(src){
+  return src.startsWith('/assets/studio-pack/') || src.startsWith('/assets/home-drop001/');
 }
 const productPath = slug => '/products/'+encodeURIComponent((slug === 'cathedral-gothic-arch-t-shirt' ? 'thorn-heart-altar-graphic-tee' : slug))+'/';
 const grid = document.querySelector('#ac-product-grid');
@@ -192,7 +191,7 @@ function paintProductPhotos(urls,product,color){
     main.querySelector('img,.ac-visual-placeholder')?.remove();
     if(displayUrls[index]){
       const img=el('img');img.src=displayUrls[index];img.alt=product.name+' — '+color+' — view '+(index+1);
-      if(displayUrls[index].startsWith('/assets/studio-pack/'))img.className='is-studio-photo';
+      if(isStudioPhoto(displayUrls[index]))img.className='is-studio-photo';
       img.width=800;img.height=1000;img.decoding='async';main.prepend(img);
     }else main.prepend(el('span','ac-visual-placeholder','PHOTO PENDING — '+color));
     main.disabled=!displayUrls.length;
@@ -203,7 +202,7 @@ function paintProductPhotos(urls,product,color){
     const button=el('button');button.type='button';button.setAttribute('aria-label','Show product photo '+(index+1));
     button.setAttribute('aria-pressed','false');
     const img=el('img');img.src=src;img.alt='';img.width=68;img.height=68;img.decoding='async';
-    if(src.startsWith('/assets/studio-pack/'))img.className='is-studio-photo';
+    if(isStudioPhoto(src))img.className='is-studio-photo';
     button.append(img);
     button.addEventListener('click',()=>choose(index));thumbnails.append(button);
   });
@@ -251,11 +250,10 @@ function renderLookbook(product,chosenColor,chosenVariant){
   if(!lookbook || !lookbookGallery) return;
   const rawUrls=model.colorPhotos(product,chosenColor||model.colors(product)[0],chosenVariant);
   const slug=product?.slug||PRODUCT_SLUG;
-  const isStudio=STUDIO_SLUGS.has(slug);
-  const urls=isStudio?studioLookbook(slug,chosenColor||model.colors(product)[0],rawUrls):(rawUrls.length>=6?rawUrls.filter((_,i)=>i!==1):rawUrls);
-  if(urls.length<2){lookbook.hidden=true;document.querySelectorAll('a[href="#lookbook"]').forEach(a=>a.hidden=true);return;}
-  const preferred=isStudio?urls.map((_,i)=>i):(urls.length>=12?[0,1,2,4,6]:urls.length>=5?[0,1,2,3,4]:urls.map((_,i)=>i));
-  const picks=preferred.filter(i=>i<urls.length).map(i=>urls[i]);
+  const picks=studioGallery(slug,chosenColor||model.colors(product)[0],rawUrls);
+  lookbook.hidden=picks.length<2;
+  document.querySelectorAll('a[href="#lookbook"]').forEach(a=>a.hidden=lookbook.hidden);
+  if(lookbook.hidden)return;
   if(!PRODUCT_SLUG)lightboxImages=picks;
   lookbookGallery.setAttribute('aria-label',shortName(product.name)+' product photographs');
   lookbookGallery.replaceChildren();
@@ -265,7 +263,7 @@ function renderLookbook(product,chosenColor,chosenVariant){
     button.setAttribute('aria-label','Expand '+shortName(product.name)+' product view '+(index+1));
     const photo=document.createElement('img');
     photo.src=src;
-    if(src.startsWith('/assets/studio-pack/'))photo.className='is-studio-photo';
+    if(isStudioPhoto(src))photo.className='is-studio-photo';
     photo.alt=shortName(product.name)+' — product photograph '+(index+1);
     photo.loading=index<2?'eager':'lazy';photo.decoding='async';photo.width=560;photo.height=740;
     const label=document.createElement('span');
