@@ -1,0 +1,11 @@
+/* Frame the print from the lower face to the hips. Silent Warning is already cropped. */
+img[src*="/home-drop001/"][src$="-fit.webp"]:not([src$="/silent-warning-black-fit.webp"]) {
+  object-view-box: inset(17% 13% 9%);
+}
+@supports not (object-view-box: inset(17% 13% 9%)) {
+  img[src*="/home-drop001/"][src$="-fit.webp"]:not([src$="/silent-warning-black-fit.webp"]) {
+    clip-path: inset(17% 13% 9%);
+    transform-origin: 50% 65.385%;
+    scale: 1.35135;
+  }
+}

@@ -168,6 +168,7 @@ function renderProductPage(product, meta, allProducts, allMeta) {
 <link rel="preconnect" href="https://imgproxy.fourthwall.dev">
 <link rel="preconnect" href="https://apocalypse-pod-api.doquochau92.workers.dev" crossorigin>
 <link rel="stylesheet" href="/assets/css/product-page.css?v=20261125gallery1">
+<link rel="stylesheet" href="/assets/css/model-framing.css?v=1">
 <link rel="stylesheet" href="/assets/css/en-navigation.css?v=20261124shell1">
 </head>
 <body class="ac-product-page" data-product-slug="${esc(slug)}">
